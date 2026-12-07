@@ -3,859 +3,493 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Buku Induk Siswa — MI Da'watul Khoir Kebonsari</title>
+  <title>Buku Induk Siswa - Siap Cetak</title>
   <style>
     :root {
-      --primary: #0f4c2a;
-      --primary-dark: #09331c;
-      --accent: #b48a2d;
-      --surface: #ffffff;
-      --bg: #e9eef2;
-      --ink: #111827;
-      --muted: #4b5563;
-      --line: #cbd5e1;
-      --head-bg: #eef5f0;
+      --primary: #14532d;
+      --primary-light: #f0fdf4;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --muted: #475569;
     }
-
     * { box-sizing: border-box; }
-
     body {
       margin: 0;
-      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
-      color: var(--ink);
-      background: var(--bg);
-      line-height: 1.45;
+      font-family: "Segoe UI", Arial, sans-serif;
+      color: var(--text);
+      background: #f1f5f9;
     }
-
-    /* TOOLBAR (TIDAK IKUT TERCETAK) */
     .toolbar {
       position: sticky;
       top: 0;
-      z-index: 30;
+      z-index: 20;
       background: #ffffff;
-      border-bottom: 1px solid var(--line);
-      padding: 10px 18px;
+      border-bottom: 1px solid var(--border);
+      padding: 12px 20px;
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
       align-items: center;
       justify-content: space-between;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
     }
-
-    .toolbar-left,
-    .toolbar-right {
+    .toolbar-left, .toolbar-right {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
       align-items: center;
     }
-
-    input,
-    select,
-    button {
-      height: 36px;
-      padding: 0 11px;
+    select, input, button {
+      padding: 8px 12px;
       border-radius: 6px;
-      border: 1px solid #94a3b8;
-      font-size: 13.5px;
-      font-family: inherit;
-    }
-
-    input:focus,
-    select:focus {
-      outline: 2px solid rgba(15, 76, 42, 0.25);
-      border-color: var(--primary);
-    }
-
-    button {
-      background: var(--primary);
-      color: #ffffff;
-      border-color: var(--primary);
-      font-weight: 600;
-      cursor: pointer;
-      transition: background 0.15s ease;
-    }
-
-    button:hover { background: var(--primary-dark); }
-
-    button.outline {
-      background: #ffffff;
-      color: var(--ink);
-      border-color: #94a3b8;
-    }
-
-    button.outline:hover { background: #f8fafc; }
-
-    button.gold {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #ffffff;
-    }
-
-    .status-pill {
-      font-size: 12px;
-      color: var(--muted);
-      background: #f1f5f9;
-      padding: 6px 10px;
-      border-radius: 999px;
-      border: 1px solid var(--line);
-    }
-
-    /* AREA KERTAS */
-    .workspace {
-      max-width: 860px;
-      margin: 24px auto 48px;
-      padding: 0 12px;
-    }
-
-    .doc-page {
-      width: 100%;
-      min-height: 1120px;
-      background: var(--surface);
-      border: 1px solid #cbd5e1;
-      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
-      margin-bottom: 28px;
-      position: relative;
-    }
-
-    /* HALAMAN COVER RESMI */
-    .cover-page {
-      padding: 26px;
-      display: flex;
-    }
-
-    .cover-frame {
-      border: 3px solid var(--primary);
-      outline: 1.5px solid var(--accent);
-      outline-offset: 5px;
-      width: 100%;
-      padding: 38px 36px 30px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      text-align: center;
-      background: linear-gradient(180deg, #ffffff 0%, #fcfdfb 100%);
-    }
-
-    .cover-top-tag {
-      font-size: 11.5px;
-      font-weight: 700;
-      letter-spacing: 2px;
-      color: var(--primary);
-      text-transform: uppercase;
-    }
-
-    .cover-logo-wrap {
-      margin: 16px auto 8px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .cover-logo {
-      width: 112px;
-      height: 112px;
-      object-fit: contain;
-      display: block;
-    }
-
-    .cover-school {
-      margin-top: 10px;
-      font-size: 21px;
-      font-weight: 800;
-      color: var(--ink);
-      letter-spacing: 0.4px;
-    }
-
-    .cover-address {
-      margin-top: 4px;
-      font-size: 13px;
-      color: var(--muted);
-    }
-
-    .cover-divider {
-      width: 150px;
-      height: 3px;
-      background: linear-gradient(90deg, transparent, var(--accent), transparent);
-      margin: 16px auto 0;
-    }
-
-    .cover-main-title {
-      font-size: 35px;
-      font-weight: 800;
-      color: var(--primary);
-      letter-spacing: 2px;
-      margin: 8px 0 6px;
-    }
-
-    .cover-subtitle {
-      font-size: 13.5px;
-      color: var(--muted);
-      max-width: 520px;
-      margin: 0 auto;
-    }
-
-    .cover-box {
-      max-width: 540px;
-      width: 100%;
-      margin: 22px auto;
-      border: 1.5px solid var(--primary);
-      border-radius: 6px;
-      overflow: hidden;
-      text-align: left;
-      background: #ffffff;
-    }
-
-    .cover-box-header {
-      background: var(--primary);
-      color: #ffffff;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 1px;
-      padding: 8px 14px;
-      text-transform: uppercase;
-    }
-
-    .cover-meta {
-      width: 100%;
-      border-collapse: collapse;
+      border: 1px solid var(--border);
       font-size: 14px;
     }
-
-    .cover-meta td {
-      padding: 8px 14px;
-      border-bottom: 1px solid #e2e8f0;
-    }
-
-    .cover-meta tr:last-child td { border-bottom: none; }
-
-    .cover-meta td.k {
-      width: 36%;
-      font-weight: 700;
-      color: var(--muted);
-      background: #f8fafc;
-    }
-
-    .cover-footer {
-      border-top: 1px solid var(--line);
-      padding-top: 12px;
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    /* HALAMAN ISI BUKU INDUK */
-    .content-page {
-      padding: 32px 38px 36px;
-    }
-
-    .kop-lembar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 14px;
-      border-bottom: 2.5px solid var(--primary);
-      padding-bottom: 10px;
-      margin-bottom: 18px;
-    }
-
-    .kop-left {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
-
-    .kop-logo {
-      width: 54px;
-      height: 54px;
-      object-fit: contain;
-      flex-shrink: 0;
-    }
-
-    .kop-lembar h2 {
-      margin: 0;
-      font-size: 17px;
-      color: var(--primary);
-      letter-spacing: 0.4px;
-    }
-
-    .kop-lembar .sub {
-      font-size: 12px;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-
-    .kop-lembar .doc-code {
-      font-size: 11.5px;
-      font-weight: 700;
-      color: var(--primary);
-      background: var(--head-bg);
-      padding: 5px 10px;
-      border-radius: 4px;
-      border: 1px solid #b7d4c2;
-      white-space: nowrap;
-    }
-
-    .sec-head {
-      background: var(--head-bg);
-      border-left: 4px solid var(--primary);
-      padding: 6px 10px;
-      font-size: 13.5px;
-      font-weight: 700;
-      color: var(--primary);
-      text-transform: uppercase;
-      letter-spacing: 0.4px;
-      margin: 18px 0 9px;
-    }
-
-    .sec-head:first-of-type { margin-top: 6px; }
-
-    .profil-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 13px;
-    }
-
-    .profil-table td {
-      padding: 5px 6px;
-      vertical-align: top;
-      border-bottom: 1px dashed #e2e8f0;
-    }
-
-    .profil-table td.lbl {
-      width: 165px;
-      color: var(--muted);
+    button {
+      cursor: pointer;
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
       font-weight: 600;
     }
-
-    .profil-table td.col-sep { width: 10px; text-align: center; }
-
-    table.tbl-resmi {
+    button.secondary {
+      background: #fff;
+      color: var(--text);
+      border-color: var(--border);
+    }
+    .container {
+      max-width: 920px;
+      margin: 20px auto 40px;
+      padding: 0 12px;
+    }
+    .sheet-page {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 36px 40px;
+      margin-bottom: 24px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+    }
+    .cover-page {
+      text-align: center;
+      min-height: 760px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 3px double var(--primary);
+    }
+    .cover-badge {
+      display: inline-block;
+      background: var(--primary-light);
+      color: var(--primary);
+      border: 1px solid #86efac;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+    .cover-title {
+      font-size: 32px;
+      margin: 18px 0 8px;
+      color: var(--primary);
+      letter-spacing: 1px;
+    }
+    .section-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--primary);
+      border-bottom: 2px solid var(--primary);
+      padding-bottom: 6px;
+      margin: 22px 0 12px;
+      text-transform: uppercase;
+    }
+    .info-grid {
       width: 100%;
       border-collapse: collapse;
-      font-size: 12.5px;
-      margin-top: 4px;
+      margin-bottom: 14px;
     }
-
-    table.tbl-resmi th,
-    table.tbl-resmi td {
-      border: 1px solid #64748b;
+    .info-grid td {
       padding: 6px 8px;
+      vertical-align: top;
+      font-size: 14px;
     }
-
-    table.tbl-resmi th {
-      background: var(--head-bg);
-      color: var(--ink);
-      font-weight: 700;
-      text-align: center;
-    }
-
-    .ta-center { text-align: center; }
-
-    .ttd-wrap {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 36px;
-      margin-top: 28px;
+    .info-label { width: 210px; color: var(--muted); font-weight: 600; }
+    .info-sep { width: 14px; text-align: center; }
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 8px;
       font-size: 13px;
     }
-
+    table.data-table th, table.data-table td {
+      border: 1px solid #64748b;
+      padding: 7px 8px;
+    }
+    table.data-table th {
+      background: var(--primary-light);
+      color: var(--text);
+      text-align: center;
+    }
+    .text-center { text-align: center; }
+    .text-right { text-align: right; }
+    .ttd-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      margin-top: 32px;
+      font-size: 14px;
+    }
     .ttd-box { text-align: center; }
-    .ttd-gap { height: 62px; }
-    .ttd-name { font-weight: 700; text-decoration: underline; }
-
-    /* MODE CETAK SELEKTIF */
-    body.print-cover-only .content-page { display: none !important; }
-    body.print-content-only .cover-page { display: none !important; }
+    .ttd-space { height: 68px; }
+    .status-note { font-size: 12px; color: var(--muted); }
 
     @media print {
-      @page {
-        size: A4 portrait;
-        margin: 12mm;
-      }
-
-      body {
-        background: #ffffff;
-        -webkit-print-color-adjust: exact;
-        print-color-adjust: exact;
-      }
-
+      body { background: #fff; }
       .toolbar { display: none !important; }
-
-      .workspace {
-        max-width: 100%;
-        margin: 0;
-        padding: 0;
-      }
-
-      .doc-page {
-        width: 100%;
-        min-height: auto;
+      .container { max-width: 100%; margin: 0; padding: 0; }
+      .sheet-page {
         border: none;
         box-shadow: none;
+        border-radius: 0;
         margin: 0;
-      }
-
-      .cover-page {
-        padding: 0;
-        height: 266mm;
+        padding: 18px 24px;
         page-break-after: always;
-        break-after: page;
       }
-
-      .cover-frame { padding: 30px 26px 22px; }
-      .content-page { padding: 4px 0 0; }
+      .sheet-page:last-child { page-break-after: auto; }
+      .cover-page { min-height: auto; border: 3px double #000; padding: 48px 32px; }
     }
   </style>
 </head>
 <body>
-  <header class="toolbar">
+  <div class="toolbar">
     <div class="toolbar-left">
-      <input id="txtCari" type="text" placeholder="Cari nama / NISN / No Induk..." />
-      <select id="selSiswa"><option value="">-- Memuat siswa --</option></select>
-      <button id="btnRefresh" type="button" class="outline">Muat Ulang</button>
+      <input id="searchInput" type="text" placeholder="Cari nama / NISN..." />
+      <select id="studentSelect"><option value="">-- Pilih Siswa --</option></select>
+      <button id="btnReload" class="secondary" type="button">Muat Ulang</button>
     </div>
-
     <div class="toolbar-right">
-      <input id="txtKepsek" type="text" placeholder="Nama Kepala Madrasah" style="width: 165px;" />
-      <input id="txtPetugas" type="text" placeholder="Nama Wali Kelas / Petugas" style="width: 165px;" />
-      <span id="statusBadge" class="status-pill">Menghubungkan...</span>
-      <button type="button" class="outline" onclick="cetakMode('cover')">Cetak Cover</button>
-      <button type="button" class="outline" onclick="cetakMode('content')">Cetak Isi</button>
-      <button type="button" class="gold" onclick="cetakMode('all')">Cetak Lengkap</button>
+      <span id="syncStatus" class="status-note">Menyiapkan data...</span>
+      <button id="btnPrint" type="button" onclick="window.print()">Cetak Buku Induk</button>
     </div>
-  </header>
+  </div>
 
-  <main class="workspace">
-    <!-- HALAMAN 1: COVER BUKU INDUK -->
-    <section class="doc-page cover-page">
-      <div class="cover-frame">
-        <div>
-          <div class="cover-top-tag">Kementerian Agama Republik Indonesia</div>
-          <div class="cover-logo-wrap">
-            <img id="logoCover" class="cover-logo" alt="Logo Madrasah" />
-          </div>
-          <div id="cSekolah" class="cover-school">MI DA'WATUL KHOIR KEBONSARI</div>
-          <div id="cAlamat" class="cover-address">Kecamatan Sumbersuko, Kabupaten Lumajang - Jawa Timur</div>
-          <div class="cover-divider"></div>
+  <div class="container">
+    <!-- HALAMAN 1: COVER -->
+    <section class="sheet-page cover-page">
+      <div>
+        <span class="cover-badge">DOKUMEN RESMI &amp; PERMANEN</span>
+        <h1 class="cover-title">BUKU INDUK SISWA</h1>
+        <div id="coverLembaga" style="font-size: 20px; font-weight: 700; margin-top: 8px;">
+          MI DA'WATUL KHOIR KEBONSARI
         </div>
-
-        <div>
-          <h1 class="cover-main-title">BUKU INDUK SISWA</h1>
-          <p class="cover-subtitle">
-            Catatan Identitas Peserta Didik, Rekapitulasi Capaian Belajar, serta Riwayat Mutasi dan Kelulusan
-          </p>
-
-          <div class="cover-box">
-            <div class="cover-box-header">Identitas Pemegang Buku Induk</div>
-            <table class="cover-meta">
-              <tr>
-                <td class="k">Nama Lengkap</td>
-                <td id="cNama"><strong>-</strong></td>
-              </tr>
-              <tr>
-                <td class="k">No. Induk / NISN</td>
-                <td id="cId">-</td>
-              </tr>
-              <tr>
-                <td class="k">Tingkat / Rombel</td>
-                <td id="cKelas">-</td>
-              </tr>
-              <tr>
-                <td class="k">Tempat, Tanggal Lahir</td>
-                <td id="cTtl">-</td>
-              </tr>
-              <tr>
-                <td class="k">Status Keaktifan</td>
-                <td id="cStatus">-</td>
-              </tr>
-            </table>
-          </div>
+        <div id="coverAlamat" style="font-size: 14px; color: var(--muted); margin-top: 4px;">
+          Kebonsari — Rekapitulasi Identitas, Hasil Belajar &amp; Arsip Pendidikan
         </div>
+      </div>
 
-        <div class="cover-footer">
-          Dokumen Induk &amp; Arsip Permanen Pendidikan — Dicatat dan dipelihara secara tertib.
-        </div>
+      <div style="max-width: 520px; margin: 24px auto; width: 100%; text-align: left;">
+        <table class="data-table">
+          <tr>
+            <td style="width: 38%; font-weight: 700;">Nama Siswa</td>
+            <td id="coverNama">-</td>
+          </tr>
+          <tr>
+            <td style="font-weight: 700;">NISN / No. Induk</td>
+            <td id="coverId">-</td>
+          </tr>
+          <tr>
+            <td style="font-weight: 700;">Tempat, Tanggal Lahir</td>
+            <td id="coverTtl">-</td>
+          </tr>
+          <tr>
+            <td style="font-weight: 700;">Tahun Ajaran</td>
+            <td id="coverTa">2026/2027</td>
+          </tr>
+        </table>
+      </div>
+
+      <div style="font-size: 13px; color: var(--muted);">
+        Diarsipkan secara tertib sebagai catatan perkembangan akademik dan administrasi siswa.
       </div>
     </section>
 
-    <!-- HALAMAN 2: LEMBAR BUKU INDUK (PROFIL, NILAI, ARSIP) -->
-    <section class="doc-page content-page">
-      <div class="kop-lembar">
-        <div class="kop-left">
-          <img id="logoKop" class="kop-logo" alt="Logo Madrasah" />
-          <div>
-            <h2>LEMBAR BUKU INDUK PESERTA DIDIK</h2>
-            <div id="hSekolah" class="sub">MI Da'watul Khoir Kebonsari — Kecamatan Sumbersuko, Kabupaten Lumajang - Jawa Timur</div>
-          </div>
-        </div>
-        <div id="hKode" class="doc-code">NO. INDUK: -</div>
+    <!-- HALAMAN 2: PROFIL SISWA, NILAI & ARSIP -->
+    <section class="sheet-page">
+      <div class="text-center" style="margin-bottom: 12px;">
+        <div style="font-size: 18px; font-weight: 700; color: var(--primary);">LEMBAR BUKU INDUK SISWA</div>
+        <div id="subHeaderLembaga" style="font-size: 13px; color: var(--muted);">MI Da'watul Khoir Kebonsari</div>
       </div>
 
-      <div class="sec-head">I. Identitas &amp; Profil Siswa</div>
-      <table class="profil-table">
+      <div class="section-title">A. Profil &amp; Identitas Siswa</div>
+      <table class="info-grid">
         <tr>
-          <td class="lbl">Nama Lengkap</td>
-          <td class="col-sep">:</td>
-          <td id="pNama"><strong>-</strong></td>
-          <td class="lbl">Status Siswa</td>
-          <td class="col-sep">:</td>
-          <td id="pStatus">-</td>
+          <td class="info-label">Nama Lengkap</td><td class="info-sep">:</td><td id="pNama">-</td>
+          <td class="info-label">Jenis Kelamin</td><td class="info-sep">:</td><td id="pJk">-</td>
         </tr>
         <tr>
-          <td class="lbl">No. Induk Siswa</td>
-          <td class="col-sep">:</td>
-          <td id="pInduk">-</td>
-          <td class="lbl">NISN</td>
-          <td class="col-sep">:</td>
-          <td id="pNisn">-</td>
+          <td class="info-label">NISN</td><td class="info-sep">:</td><td id="pNisn">-</td>
+          <td class="info-label">No. Induk / NIS</td><td class="info-sep">:</td><td id="pInduk">-</td>
         </tr>
         <tr>
-          <td class="lbl">Tingkat - Rombel</td>
-          <td class="col-sep">:</td>
-          <td id="pKelas">-</td>
-          <td class="lbl">Jenis Kelamin</td>
-          <td class="col-sep">:</td>
-          <td id="pJk">-</td>
+          <td class="info-label">Tempat, Tanggal Lahir</td><td class="info-sep">:</td><td id="pTtl">-</td>
+          <td class="info-label">Agama</td><td class="info-sep">:</td><td id="pAgama">-</td>
         </tr>
         <tr>
-          <td class="lbl">Tempat, Tgl Lahir</td>
-          <td class="col-sep">:</td>
-          <td id="pTtl">-</td>
-          <td class="lbl">Agama</td>
-          <td class="col-sep">:</td>
-          <td id="pAgama">-</td>
+          <td class="info-label">Nama Ayah</td><td class="info-sep">:</td><td id="pAyah">-</td>
+          <td class="info-label">Nama Ibu</td><td class="info-sep">:</td><td id="pIbu">-</td>
         </tr>
         <tr>
-          <td class="lbl">Orang Tua / Wali</td>
-          <td class="col-sep">:</td>
-          <td id="pOrtu">-</td>
-          <td class="lbl">Tahun / Tgl Arsip</td>
-          <td class="col-sep">:</td>
-          <td id="pTglArsip">-</td>
+          <td class="info-label">Alamat Siswa</td><td class="info-sep">:</td><td colspan="4" id="pAlamat">-</td>
         </tr>
         <tr>
-          <td class="lbl">Alamat Tempat Tinggal</td>
-          <td class="col-sep">:</td>
-          <td colspan="4" id="pAlamat">-</td>
+          <td class="info-label">Asal Sekolah / Tanggal Masuk</td><td class="info-sep">:</td><td colspan="4" id="pMasuk">-</td>
         </tr>
       </table>
 
-      <div class="sec-head">II. Rekapitulasi Nilai Akademik Siswa</div>
-      <table class="tbl-resmi">
+      <div class="section-title">B. Rekapitulasi Nilai Siswa</div>
+      <table class="data-table">
         <thead>
           <tr>
-            <th style="width: 40px;">No</th>
+            <th style="width: 42px;">No</th>
             <th>Mata Pelajaran</th>
-            <th style="width: 112px;">Tahun Pelajaran</th>
-            <th style="width: 92px;">Semester</th>
-            <th style="width: 80px;">Nilai</th>
-            <th style="width: 150px;">Keterangan</th>
+            <th style="width: 110px;">Tahun Ajaran</th>
+            <th style="width: 90px;">Semester</th>
+            <th style="width: 90px;">Nilai Akhir</th>
+            <th style="width: 150px;">Keterangan / Capaian</th>
           </tr>
         </thead>
-        <tbody id="bodyNilai">
-          <tr><td colspan="6" class="ta-center">Belum ada data nilai pada sheet nilai.</td></tr>
+        <tbody id="nilaiBody">
+          <tr><td colspan="6" class="text-center">Belum ada data nilai.</td></tr>
         </tbody>
       </table>
 
-      <div class="sec-head">III. Arsip Kehadiran, Mutasi &amp; Kelulusan</div>
-      <table class="tbl-resmi">
+      <div class="section-title">C. Arsip Kehadiran, Mutasi &amp; Kelulusan</div>
+      <table class="data-table">
         <thead>
           <tr>
-            <th style="width: 40px;">No</th>
-            <th style="width: 105px;">No. Induk</th>
-            <th style="width: 105px;">NISN</th>
-            <th style="width: 115px;">Kelas / Rombel</th>
-            <th style="width: 95px;">Status</th>
-            <th>Tahun / Tgl Arsip &amp; Catatan</th>
+            <th style="width: 110px;">Tahun Ajaran</th>
+            <th style="width: 85px;">Semester</th>
+            <th style="width: 65px;">Sakit</th>
+            <th style="width: 65px;">Izin</th>
+            <th style="width: 65px;">Alpa</th>
+            <th>Status / Kenaikan / Mutasi / Kelulusan</th>
           </tr>
         </thead>
-        <tbody id="bodyArsip">
-          <tr><td colspan="6" class="ta-center">Tidak ada riwayat arsip untuk siswa ini.</td></tr>
+        <tbody id="arsipBody">
+          <tr><td colspan="6" class="text-center">Belum ada data arsip.</td></tr>
         </tbody>
       </table>
 
-      <div class="ttd-wrap">
+      <div class="ttd-grid">
         <div class="ttd-box">
           <div>Mengetahui,</div>
-          <div>Kepala Madrasah</div>
-          <div class="ttd-gap"></div>
-          <div id="ttdKepsek" class="ttd-name">( ___________________________ )</div>
+          <div>Kepala Madrasah / Sekolah</div>
+          <div class="ttd-space"></div>
+          <div id="ttdKepsek" style="font-weight: 700; text-decoration: underline;">( ______________________ )</div>
         </div>
         <div class="ttd-box">
-          <div>Kebonsari, <span id="ttdTanggal"></span></div>
+          <div>Kebonsari, <span id="tglCetak"></span></div>
           <div>Wali Kelas / Petugas Buku Induk</div>
-          <div class="ttd-gap"></div>
-          <div id="ttdPetugas" class="ttd-name">( ___________________________ )</div>
+          <div class="ttd-space"></div>
+          <div id="ttdPetugas" style="font-weight: 700; text-decoration: underline;">( ______________________ )</div>
         </div>
       </div>
     </section>
-  </main>
+  </div>
 
   <script>
-    const ENDPOINT_URL = "https://script.google.com/macros/s/AKfycbwz_Zo0zr3RsrS1Hwww8ebyp7Gil5Q18MiEvzFEa3EGCdfy7T1t0stITjkOgIUFluqH/exec";
+    const API_URL = "https://script.google.com/macros/s/AKfycbwz_Zo0zr3RsrS1Hwww8ebyp7Gil5Q18MiEvzFEa3EGCdfy7T1t0stITjkOgIUFluqH/exec";
 
-    // Isi dengan URL/path file logo di repo GitHub Anda (misal "./logo-kemenag.png") jika logoDrive kosong
-    const LOGO_FALLBACK_URL = "";
+    const SAMPLE_DATA = [
+      {
+        profil: {
+          nama_lengkap: "Contoh Nama Siswa",
+          nisn: "0150000001",
+          no_induk: "2026-001",
+          jenis_kelamin: "Laki-laki",
+          tempat_lahir: "Lumajang",
+          tanggal_lahir: "2015-05-12",
+          agama: "Islam",
+          nama_ayah: "Nama Ayah",
+          nama_ibu: "Nama Ibu",
+          alamat: "Kebonsari",
+          asal_sekolah: "TK / RA",
+          tanggal_masuk: "2021-07-15",
+          tahun_ajaran: "2026/2027"
+        },
+        nilai: [
+          { mapel: "Matematika", tahun_ajaran: "2026/2027", semester: "Ganjil (1)", nilai: 88, keterangan: "Tuntas" },
+          { mapel: "PJOK", tahun_ajaran: "2026/2027", semester: "Ganjil (1)", nilai: 90, keterangan: "Tuntas" }
+        ],
+        arsip: [
+          { tahun_ajaran: "2026/2027", semester: "Ganjil (1)", sakit: 1, izin: 1, alpa: 0, status: "Aktif - Semester 1" }
+        ]
+      }
+    ];
 
-    let records = [];
+    let students = [];
 
-    function toDriveImageUrl(rawUrl) {
-      const u = String(rawUrl || "").trim();
-      if (!u) return "";
-      const mFile = u.match(/\/file\/d\/([a-zA-Z0-9_-]+)/);
-      if (mFile && mFile[1]) return `https://drive.google.com/uc?export=view&id=${mFile[1]}`;
-      const mOpen = u.match(/[?&]id=([a-zA-Z0-9_-]+)/);
-      if (mOpen && mOpen[1]) return `https://drive.google.com/uc?export=view&id=${mOpen[1]}`;
-      return u;
-    }
-
-    function setLogos(driveOrUrl) {
-      const primarySrc = toDriveImageUrl(driveOrUrl) || LOGO_FALLBACK_URL;
-      ["logoCover", "logoKop"].forEach((id) => {
-        const img = document.getElementById(id);
-        if (!img) return;
-        if (!primarySrc) {
-          img.style.display = "none";
-          return;
-        }
-        img.style.display = "block";
-        img.onerror = function () {
-          if (LOGO_FALLBACK_URL && this.src !== LOGO_FALLBACK_URL) {
-            this.src = LOGO_FALLBACK_URL;
-          } else {
-            this.style.display = "none";
-          }
-        };
-        img.src = primarySrc;
-      });
+    function formatTanggalIndo(val) {
+      if (!val) return "-";
+      const str = String(val).trim();
+      const match = str.match(/^(\d{4})-(\d{2})-(\d{2})/);
+      if (!match) return str;
+      const bulan = [
+        "Januari", "Februari", "Maret", "April", "Mei", "Juni",
+        "Juli", "Agustus", "September", "Oktober", "November", "Desember"
+      ];
+      return `${parseInt(match[3], 10)} ${bulan[parseInt(match[2], 10) - 1] || match[2]} ${match[1]}`;
     }
 
     function pick(obj, keys, fallback = "-") {
-      if (!obj || typeof obj !== "object") return fallback;
-      for (const key of keys) {
-        if (obj[key] !== undefined && obj[key] !== null && String(obj[key]).trim() !== "") {
-          return String(obj[key]).trim();
+      if (!obj) return fallback;
+      for (const k of keys) {
+        if (obj[k] !== undefined && obj[k] !== null && String(obj[k]).trim() !== "") {
+          return obj[k];
         }
       }
       return fallback;
     }
 
-    function norm(val) {
-      return String(val || "").replace(/\s+/g, "").toLowerCase();
-    }
+    function renderStudent(item) {
+      const p = item.profil || {};
+      const nama = pick(p, ["nama_lengkap", "nama", "Nama Lengkap", "Nama"]);
+      const nisn = pick(p, ["nisn", "NISN"]);
+      const induk = pick(p, ["no_induk", "nis", "NIS", "No Induk"]);
+      const jk = pick(p, ["jenis_kelamin", "jk", "L/P"]);
+      const tmpLahir = pick(p, ["tempat_lahir", "Tempat Lahir"], "");
+      const tglLahir = formatTanggalIndo(pick(p, ["tanggal_lahir", "tgl_lahir", "Tanggal Lahir"], ""));
+      const ttl = [tmpLahir, tglLahir].filter(Boolean).join(", ") || "-";
+      const agama = pick(p, ["agama", "Agama"], "Islam");
+      const ayah = pick(p, ["nama_ayah", "ayah", "Nama Ayah"]);
+      const ibu = pick(p, ["nama_ibu", "ibu", "Nama Ibu"]);
+      const alamat = pick(p, ["alamat", "Alamat"]);
+      const asal = pick(p, ["asal_sekolah", "Asal Sekolah"], "-");
+      const tglMasuk = formatTanggalIndo(pick(p, ["tanggal_masuk", "tgl_masuk", "Tanggal Masuk"], ""));
+      const ta = pick(p, ["tahun_ajaran", "ta", "Tahun Ajaran"], "2026/2027");
 
-    function fmtDate(val) {
-      if (!val) return "-";
-      const s = String(val).trim();
-      const m = s.match(/^(\d{4})-(\d{2})-(\d{2})/);
-      if (!m) return s;
-      const bulan = [
-        "Januari", "Februari", "Maret", "April", "Mei", "Juni",
-        "Juli", "Agustus", "September", "Oktober", "November", "Desember"
-      ];
-      return `${parseInt(m[3], 10)} ${bulan[parseInt(m[2], 10) - 1] || m[2]} ${m[1]}`;
-    }
+      document.getElementById("coverNama").textContent = nama;
+      document.getElementById("coverId").textContent = `${nisn} / ${induk}`;
+      document.getElementById("coverTtl").textContent = ttl;
+      document.getElementById("coverTa").textContent = ta;
 
-    function cetakMode(mode) {
-      document.body.classList.remove("print-cover-only", "print-content-only");
-      if (mode === "cover") document.body.classList.add("print-cover-only");
-      if (mode === "content") document.body.classList.add("print-content-only");
-      window.print();
-      setTimeout(() => {
-        document.body.classList.remove("print-cover-only", "print-content-only");
-      }, 400);
-    }
-
-    function renderStudent(rec) {
-      const p = rec.profil || {};
-      const nama = pick(p, ["Nama Lengkap", "nama", "nama_lengkap"]);
-      const induk = pick(p, ["No Induk Siswa", "No Induk", "noInduk"]);
-      const nisn = pick(p, ["NISN", "nisn"]);
-      const kelas = pick(p, ["Tingkat - Rombel", "Kelas", "kelas"]);
-      const status = pick(p, ["Status", "status"], "Aktif");
-      const tmpLahir = pick(p, ["Tempat Lahir", "tempat_lahir"], "");
-      const tglLahir = fmtDate(pick(p, ["Tanggal Lahir", "Tgl Lahir", "tanggal_lahir"], ""));
-      const ttl = [tmpLahir, tglLahir].filter(x => x && x !== "-").join(", ") || "-";
-      const jk = pick(p, ["Jenis Kelamin", "L/P", "jenis_kelamin"]);
-      const agama = pick(p, ["Agama", "agama"], "Islam");
-      const ayah = pick(p, ["Nama Ayah", "Ayah", "nama_ayah"], "");
-      const ibu = pick(p, ["Nama Ibu", "Ibu", "nama_ibu"], "");
-      const ortu = [ayah, ibu].filter(Boolean).join(" / ") || pick(p, ["Orang Tua", "Wali"], "-");
-      const alamat = pick(p, ["Alamat", "alamat"]);
-      const tglArsip = fmtDate(pick(p, ["Tahun / Tgl Arsip", "Tanggal Arsip"], ""));
-
-      document.getElementById("cNama").innerHTML = `<strong>${nama}</strong>`;
-      document.getElementById("cId").textContent = `${induk} / ${nisn}`;
-      document.getElementById("cKelas").textContent = kelas;
-      document.getElementById("cTtl").textContent = ttl;
-      document.getElementById("cStatus").textContent = status;
-
-      document.getElementById("hKode").textContent = `NO. INDUK: ${induk}`;
-      document.getElementById("pNama").innerHTML = `<strong>${nama}</strong>`;
-      document.getElementById("pStatus").textContent = status;
-      document.getElementById("pInduk").textContent = induk;
-      document.getElementById("pNisn").textContent = nisn;
-      document.getElementById("pKelas").textContent = kelas;
+      document.getElementById("pNama").textContent = nama;
       document.getElementById("pJk").textContent = jk;
+      document.getElementById("pNisn").textContent = nisn;
+      document.getElementById("pInduk").textContent = induk;
       document.getElementById("pTtl").textContent = ttl;
       document.getElementById("pAgama").textContent = agama;
-      document.getElementById("pOrtu").textContent = ortu;
-      document.getElementById("pTglArsip").textContent = tglArsip;
+      document.getElementById("pAyah").textContent = ayah;
+      document.getElementById("pIbu").textContent = ibu;
       document.getElementById("pAlamat").textContent = alamat;
+      document.getElementById("pMasuk").textContent = `${asal} (${tglMasuk || "-"})`;
 
-      const nilaiArr = rec.nilai || [];
-      const bodyNilai = document.getElementById("bodyNilai");
-      if (!nilaiArr.length) {
-        bodyNilai.innerHTML = `<tr><td colspan="6" class="ta-center">Belum ada data nilai untuk siswa ini.</td></tr>`;
+      const nilaiList = item.nilai || [];
+      const nilaiBody = document.getElementById("nilaiBody");
+      if (!nilaiList.length) {
+        nilaiBody.innerHTML = `<tr><td colspan="6" class="text-center">Belum ada data nilai untuk siswa ini.</td></tr>`;
       } else {
-        bodyNilai.innerHTML = nilaiArr.map((n, i) => `
+        nilaiBody.innerHTML = nilaiList.map((n, i) => `
           <tr>
-            <td class="ta-center">${i + 1}</td>
-            <td>${pick(n, ["Mapel", "Mata Pelajaran", "mapel"])}</td>
-            <td class="ta-center">${pick(n, ["Tahun_Pelajaran", "Tahun Ajaran", "tahunPelajaran"])}</td>
-            <td class="ta-center">${pick(n, ["Semester", "semester"])}</td>
-            <td class="ta-center"><strong>${pick(n, ["Nilai_Akhir", "Nilai", "nilai"])}</strong></td>
-            <td>${pick(n, ["Keterangan", "keterangan"])}</td>
+            <td class="text-center">${i + 1}</td>
+            <td>${pick(n, ["mapel", "mata_pelajaran", "Mapel", "Mata Pelajaran"])}</td>
+            <td class="text-center">${pick(n, ["tahun_ajaran", "ta", "Tahun Ajaran"], ta)}</td>
+            <td class="text-center">${pick(n, ["semester", "Semester"])}</td>
+            <td class="text-center"><strong>${pick(n, ["nilai", "nilai_akhir", "Nilai", "Nilai Akhir"])}</strong></td>
+            <td>${pick(n, ["keterangan", "capaian", "deskripsi", "Keterangan"], "-")}</td>
           </tr>
         `).join("");
       }
 
-      const arsipArr = rec.arsip || [];
-      const bodyArsip = document.getElementById("bodyArsip");
-      if (!arsipArr.length) {
-        bodyArsip.innerHTML = `<tr><td colspan="6" class="ta-center">Tidak ada riwayat arsip untuk siswa ini.</td></tr>`;
+      const arsipList = item.arsip || [];
+      const arsipBody = document.getElementById("arsipBody");
+      if (!arsipList.length) {
+        arsipBody.innerHTML = `<tr><td colspan="6" class="text-center">Belum ada data arsip untuk siswa ini.</td></tr>`;
       } else {
-        bodyArsip.innerHTML = arsipArr.map((a, i) => `
+        arsipBody.innerHTML = arsipList.map(a => `
           <tr>
-            <td class="ta-center">${i + 1}</td>
-            <td class="ta-center">${pick(a, ["No Induk Siswa", "No Induk"])}</td>
-            <td class="ta-center">${pick(a, ["NISN", "nisn"])}</td>
-            <td class="ta-center">${pick(a, ["Tingkat - Rombel", "Kelas"])}</td>
-            <td class="ta-center">${pick(a, ["Status", "status"])}</td>
-            <td>${fmtDate(pick(a, ["Tahun / Tgl Arsip", "Keterangan", "Status"], "-"))}</td>
+            <td class="text-center">${pick(a, ["tahun_ajaran", "ta", "Tahun Ajaran"], ta)}</td>
+            <td class="text-center">${pick(a, ["semester", "Semester"], "-")}</td>
+            <td class="text-center">${pick(a, ["sakit", "Sakit"], 0)}</td>
+            <td class="text-center">${pick(a, ["izin", "Izin"], 0)}</td>
+            <td class="text-center">${pick(a, ["alpa", "alpha", "Alpa", "Alpha"], 0)}</td>
+            <td>${pick(a, ["status", "keterangan", "mutasi", "kenaikan", "Status", "Keterangan"], "-")}</td>
           </tr>
         `).join("");
       }
     }
 
-    function populateSelect(list) {
-      const sel = document.getElementById("selSiswa");
+    function populateDropdown(list) {
+      const sel = document.getElementById("studentSelect");
       sel.innerHTML = "";
-      if (!list.length) {
-        sel.innerHTML = `<option value="">-- Tidak ada data --</option>`;
-        return;
-      }
-      list.forEach((rec, idx) => {
-        const nama = pick(rec.profil, ["Nama Lengkap", "nama"], `Siswa ${idx + 1}`);
-        const nisn = pick(rec.profil, ["NISN", "nisn"], "");
+      list.forEach((item, idx) => {
+        const p = item.profil || {};
+        const nama = pick(p, ["nama_lengkap", "nama", "Nama Lengkap", "Nama"], `Siswa ${idx + 1}`);
+        const nisn = pick(p, ["nisn", "NISN"], "");
         const opt = document.createElement("option");
         opt.value = idx;
-        opt.textContent = `${nama}${nisn && nisn !== "-" ? ` (${nisn})` : ""}`;
+        opt.textContent = `${nama}${nisn !== "-" && nisn ? ` (${nisn})` : ""}`;
         sel.appendChild(opt);
       });
-      sel.value = 0;
-      renderStudent(list[0]);
-    }
-
-    function syncSignatories() {
-      const kepsek = document.getElementById("txtKepsek").value.trim();
-      const petugas = document.getElementById("txtPetugas").value.trim();
-      document.getElementById("ttdKepsek").textContent = kepsek || "( ___________________________ )";
-      document.getElementById("ttdPetugas").textContent = petugas || "( ___________________________ )";
+      if (list.length) {
+        sel.value = 0;
+        renderStudent(list[0]);
+      }
     }
 
     async function loadData() {
-      const badge = document.getElementById("statusBadge");
-      badge.textContent = "Memuat data...";
-      setLogos("");
-
+      const statusEl = document.getElementById("syncStatus");
+      statusEl.textContent = "Memuat dari Apps Script...";
       try {
-        const res = await fetch(`${ENDPOINT_URL}?action=getBukuInduk`, { cache: "no-store" });
+        const res = await fetch(API_URL, { cache: "no-store" });
         const json = await res.json();
-        if (!json || !json.ok) throw new Error((json && json.message) || "Respon tidak valid");
-
-        if (json.lembaga) {
-          const namaLembaga = json.lembaga.nama || "MI DA'WATUL KHOIR KEBONSARI";
-          const alamatLembaga = [json.lembaga.alamat, json.lembaga.kecamatan, json.lembaga.kabupaten]
-            .filter(Boolean).join(", ") || "Kecamatan Sumbersuko, Kabupaten Lumajang - Jawa Timur";
-          document.getElementById("cSekolah").textContent = namaLembaga;
-          document.getElementById("cAlamat").textContent = alamatLembaga;
-          document.getElementById("hSekolah").textContent = `${namaLembaga} — ${alamatLembaga}`;
-          setLogos(json.lembaga.logoDrive || json.lembaga.logo);
-
-          if (json.lembaga.kepala && !document.getElementById("txtKepsek").value.trim()) {
-            document.getElementById("txtKepsek").value = json.lembaga.kepala;
-            syncSignatories();
+        if (json && json.status === "ok" && Array.isArray(json.data) && json.data.length) {
+          students = json.data;
+          if (json.lembaga) {
+            const namaLem = pick(json.lembaga, ["nama_lembaga", "nama_sekolah", "nama_madrasah"], "MI DA'WATUL KHOIR KEBONSARI");
+            const alamatLem = pick(json.lembaga, ["alamat", "Alamat"], "Kebonsari");
+            const kepsek = pick(json.lembaga, ["kepala_madrasah", "kepala_sekolah", "kepsek"], "");
+            const petugas = pick(json.lembaga, ["wali_kelas", "petugas", "operator"], "");
+            document.getElementById("coverLembaga").textContent = namaLem;
+            document.getElementById("coverAlamat").textContent = alamatLem;
+            document.getElementById("subHeaderLembaga").textContent = `${namaLem} — ${alamatLem}`;
+            if (kepsek) document.getElementById("ttdKepsek").textContent = kepsek;
+            if (petugas) document.getElementById("ttdPetugas").textContent = petugas;
           }
+          populateDropdown(students);
+          statusEl.textContent = `Terhubung (${students.length} siswa)`;
+          return;
         }
-
-        const aktif = Array.isArray(json.siswaAktif) ? json.siswaAktif : [];
-        const arsip = Array.isArray(json.arsipSiswa) ? json.arsipSiswa : [];
-        const nilai = Array.isArray(json.nilaiSiswa) ? json.nilaiSiswa : [];
-
-        const combined = [...aktif];
-        const seen = new Set(
-          aktif.map(r => norm(r.NISN || r.nisn) || norm(r["No Induk Siswa"] || r["No Induk"]))
-        );
-
-        arsip.forEach(item => {
-          const key = norm(item.NISN || item.nisn) || norm(item["No Induk Siswa"] || item["No Induk"]);
-          if (!key || !seen.has(key)) {
-            combined.push(item);
-            if (key) seen.add(key);
-          }
-        });
-
-        records = combined.map(prof => {
-          const kNisn = norm(prof.NISN || prof.nisn);
-          const kInduk = norm(prof["No Induk Siswa"] || prof["No Induk"]);
-          const sameStudent = (row) => {
-            const rNisn = norm(row.NISN || row.nisn);
-            const rInduk = norm(row["No Induk Siswa"] || row["No Induk"] || row.noInduk);
-            return (kNisn && rNisn === kNisn) || (kInduk && rInduk === kInduk);
-          };
-          return {
-            profil: prof,
-            nilai: nilai.filter(sameStudent),
-            arsip: arsip.filter(sameStudent)
-          };
-        });
-
-        populateSelect(records);
-        badge.textContent = `Terhubung (${records.length} siswa)`;
+        throw new Error("Data kosong atau format berbeda");
       } catch (err) {
-        badge.textContent = `Gagal: ${err.message}`;
+        students = SAMPLE_DATA;
+        populateDropdown(students);
+        statusEl.textContent = "Mode contoh (cek deploy/CORS Apps Script jika data asli belum muncul)";
       }
     }
 
-    document.getElementById("selSiswa").addEventListener("change", (e) => {
+    document.getElementById("studentSelect").addEventListener("change", (e) => {
       const idx = parseInt(e.target.value, 10);
-      if (!isNaN(idx) && records[idx]) renderStudent(records[idx]);
+      if (!isNaN(idx) && students[idx]) renderStudent(students[idx]);
     });
 
-    document.getElementById("txtCari").addEventListener("input", (e) => {
+    document.getElementById("searchInput").addEventListener("input", (e) => {
       const q = e.target.value.trim().toLowerCase();
       if (!q) {
-        populateSelect(records);
+        populateDropdown(students);
         return;
       }
-      const filtered = records.filter(rec => {
-        const p = rec.profil || {};
-        const nama = pick(p, ["Nama Lengkap", "nama"], "").toLowerCase();
-        const nisn = pick(p, ["NISN", "nisn"], "").toLowerCase();
-        const induk = pick(p, ["No Induk Siswa", "No Induk"], "").toLowerCase();
-        return nama.includes(q) || nisn.includes(q) || induk.includes(q);
+      const filtered = students.filter(item => {
+        const p = item.profil || {};
+        const nama = String(pick(p, ["nama_lengkap", "nama", "Nama Lengkap", "Nama"], "")).toLowerCase();
+        const nisn = String(pick(p, ["nisn", "NISN", "no_induk", "nis"], "")).toLowerCase();
+        return nama.includes(q) || nisn.includes(q);
       });
-      populateSelect(filtered);
+      populateDropdown(filtered.length ? filtered : students);
     });
 
-    document.getElementById("txtKepsek").addEventListener("input", syncSignatories);
-    document.getElementById("txtPetugas").addEventListener("input", syncSignatories);
-    document.getElementById("btnRefresh").addEventListener("click", loadData);
-    document.getElementById("ttdTanggal").textContent = fmtDate(new Date().toISOString().slice(0, 10));
-
+    document.getElementById("btnReload").addEventListener("click", loadData);
+    document.getElementById("tglCetak").textContent = formatTanggalIndo(new Date().toISOString().slice(0, 10));
     loadData();
   </script>
 </body>
