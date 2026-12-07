@@ -130,7 +130,7 @@
       outline: 1.5px solid var(--accent);
       outline-offset: 5px;
       width: 100%;
-      padding: 42px 38px 34px;
+      padding: 38px 36px 30px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -146,8 +146,23 @@
       text-transform: uppercase;
     }
 
+    .cover-logo-wrap {
+      margin: 16px auto 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cover-logo {
+      width: 112px;
+      height: 112px;
+      object-fit: contain;
+      display: block;
+    }
+
     .cover-school {
-      margin-top: 14px;
+      margin-top: 10px;
       font-size: 21px;
       font-weight: 800;
       color: var(--ink);
@@ -161,18 +176,18 @@
     }
 
     .cover-divider {
-      width: 140px;
+      width: 150px;
       height: 3px;
       background: linear-gradient(90deg, transparent, var(--accent), transparent);
-      margin: 18px auto 0;
+      margin: 16px auto 0;
     }
 
     .cover-main-title {
-      font-size: 36px;
+      font-size: 35px;
       font-weight: 800;
       color: var(--primary);
       letter-spacing: 2px;
-      margin: 10px 0 6px;
+      margin: 8px 0 6px;
     }
 
     .cover-subtitle {
@@ -185,7 +200,7 @@
     .cover-box {
       max-width: 540px;
       width: 100%;
-      margin: 26px auto;
+      margin: 22px auto;
       border: 1.5px solid var(--primary);
       border-radius: 6px;
       overflow: hidden;
@@ -210,7 +225,7 @@
     }
 
     .cover-meta td {
-      padding: 9px 14px;
+      padding: 8px 14px;
       border-bottom: 1px solid #e2e8f0;
     }
 
@@ -225,34 +240,48 @@
 
     .cover-footer {
       border-top: 1px solid var(--line);
-      padding-top: 14px;
+      padding-top: 12px;
       font-size: 12px;
       color: var(--muted);
     }
 
     /* HALAMAN ISI BUKU INDUK */
     .content-page {
-      padding: 34px 38px 38px;
+      padding: 32px 38px 36px;
     }
 
     .kop-lembar {
       display: flex;
       justify-content: space-between;
-      align-items: flex-end;
+      align-items: center;
+      gap: 14px;
       border-bottom: 2.5px solid var(--primary);
       padding-bottom: 10px;
       margin-bottom: 18px;
     }
 
+    .kop-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .kop-logo {
+      width: 54px;
+      height: 54px;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+
     .kop-lembar h2 {
       margin: 0;
-      font-size: 18px;
+      font-size: 17px;
       color: var(--primary);
-      letter-spacing: 0.5px;
+      letter-spacing: 0.4px;
     }
 
     .kop-lembar .sub {
-      font-size: 12.5px;
+      font-size: 12px;
       color: var(--muted);
       margin-top: 2px;
     }
@@ -262,9 +291,10 @@
       font-weight: 700;
       color: var(--primary);
       background: var(--head-bg);
-      padding: 4px 10px;
+      padding: 5px 10px;
       border-radius: 4px;
       border: 1px solid #b7d4c2;
+      white-space: nowrap;
     }
 
     .sec-head {
@@ -322,7 +352,6 @@
     }
 
     .ta-center { text-align: center; }
-    .ta-right { text-align: right; }
 
     .ttd-wrap {
       display: grid;
@@ -375,8 +404,7 @@
         break-after: page;
       }
 
-      .cover-frame { padding: 34px 28px 26px; }
-
+      .cover-frame { padding: 30px 26px 22px; }
       .content-page { padding: 4px 0 0; }
     }
   </style>
@@ -404,9 +432,12 @@
     <section class="doc-page cover-page">
       <div class="cover-frame">
         <div>
-          <div class="cover-top-tag">Dokumen Resmi &amp; Arsip Permanen Pendidikan</div>
+          <div class="cover-top-tag">Kementerian Agama Republik Indonesia</div>
+          <div class="cover-logo-wrap">
+            <img id="logoCover" class="cover-logo" alt="Logo Madrasah" />
+          </div>
           <div id="cSekolah" class="cover-school">MI DA'WATUL KHOIR KEBONSARI</div>
-          <div id="cAlamat" class="cover-address">Kebonsari</div>
+          <div id="cAlamat" class="cover-address">Kecamatan Sumbersuko, Kabupaten Lumajang - Jawa Timur</div>
           <div class="cover-divider"></div>
         </div>
 
@@ -444,7 +475,7 @@
         </div>
 
         <div class="cover-footer">
-          Dicatat dan dipelihara secara tertib untuk keperluan administrasi, supervisi, dan legalitas pendidikan.
+          Dokumen Induk &amp; Arsip Permanen Pendidikan — Dicatat dan dipelihara secara tertib.
         </div>
       </div>
     </section>
@@ -452,9 +483,12 @@
     <!-- HALAMAN 2: LEMBAR BUKU INDUK (PROFIL, NILAI, ARSIP) -->
     <section class="doc-page content-page">
       <div class="kop-lembar">
-        <div>
-          <h2>LEMBAR BUKU INDUK PESERTA DIDIK</h2>
-          <div id="hSekolah" class="sub">MI Da'watul Khoir Kebonsari</div>
+        <div class="kop-left">
+          <img id="logoKop" class="kop-logo" alt="Logo Madrasah" />
+          <div>
+            <h2>LEMBAR BUKU INDUK PESERTA DIDIK</h2>
+            <div id="hSekolah" class="sub">MI Da'watul Khoir Kebonsari — Kecamatan Sumbersuko, Kabupaten Lumajang - Jawa Timur</div>
+          </div>
         </div>
         <div id="hKode" class="doc-code">NO. INDUK: -</div>
       </div>
@@ -562,7 +596,41 @@
   <script>
     const ENDPOINT_URL = "https://script.google.com/macros/s/AKfycbwz_Zo0zr3RsrS1Hwww8ebyp7Gil5Q18MiEvzFEa3EGCdfy7T1t0stITjkOgIUFluqH/exec";
 
+    // Isi dengan URL/path file logo di repo GitHub Anda (misal "./logo-kemenag.png") jika logoDrive kosong
+    const LOGO_FALLBACK_URL = "";
+
     let records = [];
+
+    function toDriveImageUrl(rawUrl) {
+      const u = String(rawUrl || "").trim();
+      if (!u) return "";
+      const mFile = u.match(/\/file\/d\/([a-zA-Z0-9_-]+)/);
+      if (mFile && mFile[1]) return `https://drive.google.com/uc?export=view&id=${mFile[1]}`;
+      const mOpen = u.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+      if (mOpen && mOpen[1]) return `https://drive.google.com/uc?export=view&id=${mOpen[1]}`;
+      return u;
+    }
+
+    function setLogos(driveOrUrl) {
+      const primarySrc = toDriveImageUrl(driveOrUrl) || LOGO_FALLBACK_URL;
+      ["logoCover", "logoKop"].forEach((id) => {
+        const img = document.getElementById(id);
+        if (!img) return;
+        if (!primarySrc) {
+          img.style.display = "none";
+          return;
+        }
+        img.style.display = "block";
+        img.onerror = function () {
+          if (LOGO_FALLBACK_URL && this.src !== LOGO_FALLBACK_URL) {
+            this.src = LOGO_FALLBACK_URL;
+          } else {
+            this.style.display = "none";
+          }
+        };
+        img.src = primarySrc;
+      });
+    }
 
     function pick(obj, keys, fallback = "-") {
       if (!obj || typeof obj !== "object") return fallback;
@@ -618,14 +686,12 @@
       const alamat = pick(p, ["Alamat", "alamat"]);
       const tglArsip = fmtDate(pick(p, ["Tahun / Tgl Arsip", "Tanggal Arsip"], ""));
 
-      // Cover
       document.getElementById("cNama").innerHTML = `<strong>${nama}</strong>`;
       document.getElementById("cId").textContent = `${induk} / ${nisn}`;
       document.getElementById("cKelas").textContent = kelas;
       document.getElementById("cTtl").textContent = ttl;
       document.getElementById("cStatus").textContent = status;
 
-      // Header lembar & profil
       document.getElementById("hKode").textContent = `NO. INDUK: ${induk}`;
       document.getElementById("pNama").innerHTML = `<strong>${nama}</strong>`;
       document.getElementById("pStatus").textContent = status;
@@ -639,7 +705,6 @@
       document.getElementById("pTglArsip").textContent = tglArsip;
       document.getElementById("pAlamat").textContent = alamat;
 
-      // Nilai
       const nilaiArr = rec.nilai || [];
       const bodyNilai = document.getElementById("bodyNilai");
       if (!nilaiArr.length) {
@@ -657,7 +722,6 @@
         `).join("");
       }
 
-      // Arsip
       const arsipArr = rec.arsip || [];
       const bodyArsip = document.getElementById("bodyArsip");
       if (!arsipArr.length) {
@@ -705,6 +769,8 @@
     async function loadData() {
       const badge = document.getElementById("statusBadge");
       badge.textContent = "Memuat data...";
+      setLogos("");
+
       try {
         const res = await fetch(`${ENDPOINT_URL}?action=getBukuInduk`, { cache: "no-store" });
         const json = await res.json();
@@ -713,10 +779,12 @@
         if (json.lembaga) {
           const namaLembaga = json.lembaga.nama || "MI DA'WATUL KHOIR KEBONSARI";
           const alamatLembaga = [json.lembaga.alamat, json.lembaga.kecamatan, json.lembaga.kabupaten]
-            .filter(Boolean).join(", ");
+            .filter(Boolean).join(", ") || "Kecamatan Sumbersuko, Kabupaten Lumajang - Jawa Timur";
           document.getElementById("cSekolah").textContent = namaLembaga;
-          document.getElementById("cAlamat").textContent = alamatLembaga || "Kebonsari";
-          document.getElementById("hSekolah").textContent = `${namaLembaga}${alamatLembaga ? " — " + alamatLembaga : ""}`;
+          document.getElementById("cAlamat").textContent = alamatLembaga;
+          document.getElementById("hSekolah").textContent = `${namaLembaga} — ${alamatLembaga}`;
+          setLogos(json.lembaga.logoDrive || json.lembaga.logo);
+
           if (json.lembaga.kepala && !document.getElementById("txtKepsek").value.trim()) {
             document.getElementById("txtKepsek").value = json.lembaga.kepala;
             syncSignatories();
