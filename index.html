@@ -3,947 +3,792 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Buku Induk Siswa — Aplikasi Web</title>
+  <title>Buku Induk Siswa — MI Da'watul Khoir Kebonsari</title>
   <style>
     :root {
-      --bg: #f4f6f9;
+      --primary: #0f4c2a;
+      --primary-dark: #09331c;
+      --accent: #b48a2d;
       --surface: #ffffff;
-      --surface-2: #f8fafc;
-      --text: #0f172a;
-      --muted: #64748b;
-      --border: #e2e8f0;
-      --primary: #1d4ed8;
-      --primary-hover: #1e40af;
-      --primary-soft: #eff6ff;
-      --success: #15803d;
-      --success-soft: #f0fdf4;
-      --danger: #b91c1c;
-      --danger-soft: #fef2f2;
-      --radius: 12px;
-      --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+      --bg: #e9eef2;
+      --ink: #111827;
+      --muted: #4b5563;
+      --line: #cbd5e1;
+      --head-bg: #eef5f0;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; }
 
     body {
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      color: var(--ink);
       background: var(--bg);
-      color: var(--text);
-      line-height: 1.5;
+      line-height: 1.45;
     }
 
-    /* Header */
-    header {
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
+    /* TOOLBAR (TIDAK IKUT TERCETAK) */
+    .toolbar {
       position: sticky;
       top: 0;
-      z-index: 20;
-    }
-
-    .header-inner {
-      max-width: 1280px;
-      margin: 0 auto;
-      padding: 14px 20px;
+      z-index: 30;
+      background: #ffffff;
+      border-bottom: 1px solid var(--line);
+      padding: 10px 18px;
       display: flex;
       flex-wrap: wrap;
+      gap: 10px;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .brand-badge {
-      width: 42px;
-      height: 42px;
-      border-radius: 10px;
-      background: var(--primary);
-      color: #fff;
-      display: grid;
-      place-items: center;
-      font-weight: 700;
-      font-size: 1.1rem;
-    }
-
-    .brand h1 {
-      font-size: 1.15rem;
-      font-weight: 700;
-    }
-
-    .brand p {
-      font-size: 0.8rem;
-      color: var(--muted);
-    }
-
-    .header-actions {
+    .toolbar-left,
+    .toolbar-right {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
+      align-items: center;
     }
 
-    /* Buttons & Inputs */
-    button, .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 9px 14px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      font-size: 0.875rem;
+    input,
+    select,
+    button {
+      height: 36px;
+      padding: 0 11px;
+      border-radius: 6px;
+      border: 1px solid #94a3b8;
+      font-size: 13.5px;
+      font-family: inherit;
+    }
+
+    input:focus,
+    select:focus {
+      outline: 2px solid rgba(15, 76, 42, 0.25);
+      border-color: var(--primary);
+    }
+
+    button {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
       font-weight: 600;
       cursor: pointer;
-      transition: 0.15s ease;
-      text-decoration: none;
+      transition: background 0.15s ease;
     }
 
-    button:hover, .btn:hover {
-      background: var(--surface-2);
+    button:hover { background: var(--primary-dark); }
+
+    button.outline {
+      background: #ffffff;
+      color: var(--ink);
+      border-color: #94a3b8;
     }
 
-    .btn-primary {
-      background: var(--primary);
-      border-color: var(--primary);
-      color: #fff;
+    button.outline:hover { background: #f8fafc; }
+
+    button.gold {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
     }
 
-    .btn-primary:hover {
-      background: var(--primary-hover);
-    }
-
-    .btn-success {
-      background: var(--success-soft);
-      border-color: #bbf7d0;
-      color: var(--success);
-    }
-
-    .btn-danger {
-      background: var(--danger-soft);
-      border-color: #fecaca;
-      color: var(--danger);
-    }
-
-    .btn-sm {
+    .status-pill {
+      font-size: 12px;
+      color: var(--muted);
+      background: #f1f5f9;
       padding: 6px 10px;
-      font-size: 0.8rem;
+      border-radius: 999px;
+      border: 1px solid var(--line);
     }
 
-    input, select, textarea {
+    /* AREA KERTAS */
+    .workspace {
+      max-width: 860px;
+      margin: 24px auto 48px;
+      padding: 0 12px;
+    }
+
+    .doc-page {
       width: 100%;
-      padding: 9px 12px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      font-size: 0.9rem;
-      font-family: inherit;
+      min-height: 1120px;
       background: var(--surface);
-      color: var(--text);
+      border: 1px solid #cbd5e1;
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
+      margin-bottom: 28px;
+      position: relative;
     }
 
-    input:focus, select:focus, textarea:focus {
-      outline: none;
-      border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
+    /* HALAMAN COVER RESMI */
+    .cover-page {
+      padding: 26px;
+      display: flex;
     }
 
-    /* Main Container */
-    main {
-      max-width: 1280px;
-      margin: 24px auto;
-      padding: 0 20px 40px;
+    .cover-frame {
+      border: 3px solid var(--primary);
+      outline: 1.5px solid var(--accent);
+      outline-offset: 5px;
+      width: 100%;
+      padding: 42px 38px 34px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: center;
+      background: linear-gradient(180deg, #ffffff 0%, #fcfdfb 100%);
     }
 
-    /* Stats */
-    .stats {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-      gap: 14px;
-      margin-bottom: 20px;
+    .cover-top-tag {
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: var(--primary);
+      text-transform: uppercase;
     }
 
-    .stat-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px;
-      box-shadow: var(--shadow);
+    .cover-school {
+      margin-top: 14px;
+      font-size: 21px;
+      font-weight: 800;
+      color: var(--ink);
+      letter-spacing: 0.4px;
     }
 
-    .stat-label {
-      font-size: 0.8rem;
+    .cover-address {
+      margin-top: 4px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .cover-divider {
+      width: 140px;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, var(--accent), transparent);
+      margin: 18px auto 0;
+    }
+
+    .cover-main-title {
+      font-size: 36px;
+      font-weight: 800;
+      color: var(--primary);
+      letter-spacing: 2px;
+      margin: 10px 0 6px;
+    }
+
+    .cover-subtitle {
+      font-size: 13.5px;
+      color: var(--muted);
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    .cover-box {
+      max-width: 540px;
+      width: 100%;
+      margin: 26px auto;
+      border: 1.5px solid var(--primary);
+      border-radius: 6px;
+      overflow: hidden;
+      text-align: left;
+      background: #ffffff;
+    }
+
+    .cover-box-header {
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      padding: 8px 14px;
+      text-transform: uppercase;
+    }
+
+    .cover-meta {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    .cover-meta td {
+      padding: 9px 14px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .cover-meta tr:last-child td { border-bottom: none; }
+
+    .cover-meta td.k {
+      width: 36%;
+      font-weight: 700;
+      color: var(--muted);
+      background: #f8fafc;
+    }
+
+    .cover-footer {
+      border-top: 1px solid var(--line);
+      padding-top: 14px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* HALAMAN ISI BUKU INDUK */
+    .content-page {
+      padding: 34px 38px 38px;
+    }
+
+    .kop-lembar {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      border-bottom: 2.5px solid var(--primary);
+      padding-bottom: 10px;
+      margin-bottom: 18px;
+    }
+
+    .kop-lembar h2 {
+      margin: 0;
+      font-size: 18px;
+      color: var(--primary);
+      letter-spacing: 0.5px;
+    }
+
+    .kop-lembar .sub {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .kop-lembar .doc-code {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--head-bg);
+      padding: 4px 10px;
+      border-radius: 4px;
+      border: 1px solid #b7d4c2;
+    }
+
+    .sec-head {
+      background: var(--head-bg);
+      border-left: 4px solid var(--primary);
+      padding: 6px 10px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      margin: 18px 0 9px;
+    }
+
+    .sec-head:first-of-type { margin-top: 6px; }
+
+    .profil-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    .profil-table td {
+      padding: 5px 6px;
+      vertical-align: top;
+      border-bottom: 1px dashed #e2e8f0;
+    }
+
+    .profil-table td.lbl {
+      width: 165px;
       color: var(--muted);
       font-weight: 600;
     }
 
-    .stat-value {
-      font-size: 1.6rem;
-      font-weight: 700;
+    .profil-table td.col-sep { width: 10px; text-align: center; }
+
+    table.tbl-resmi {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
       margin-top: 4px;
     }
 
-    /* Toolbar */
-    .toolbar {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 14px;
-      display: grid;
-      grid-template-columns: 1fr 200px 180px;
-      gap: 12px;
-      margin-bottom: 18px;
-      box-shadow: var(--shadow);
+    table.tbl-resmi th,
+    table.tbl-resmi td {
+      border: 1px solid #64748b;
+      padding: 6px 8px;
     }
 
-    @media (max-width: 768px) {
-      .toolbar {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    /* Table */
-    .table-wrap {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      overflow-x: auto;
-      box-shadow: var(--shadow);
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      min-width: 820px;
-    }
-
-    th, td {
-      padding: 12px 14px;
-      text-align: left;
-      border-bottom: 1px solid var(--border);
-      font-size: 0.88rem;
-    }
-
-    th {
-      background: var(--surface-2);
-      color: var(--muted);
-      font-size: 0.78rem;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
+    table.tbl-resmi th {
+      background: var(--head-bg);
+      color: var(--ink);
       font-weight: 700;
-    }
-
-    tr:last-child td {
-      border-bottom: none;
-    }
-
-    tr:hover td {
-      background: #fafcff;
-    }
-
-    .pill {
-      display: inline-block;
-      padding: 3px 9px;
-      border-radius: 999px;
-      font-size: 0.76rem;
-      font-weight: 600;
-      background: var(--primary-soft);
-      color: var(--primary);
-    }
-
-    .empty-state {
       text-align: center;
-      padding: 48px 20px;
-      color: var(--muted);
     }
 
-    /* Modal */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.5);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 50;
-    }
+    .ta-center { text-align: center; }
+    .ta-right { text-align: right; }
 
-    .modal-backdrop.open {
-      display: flex;
-    }
-
-    .modal {
-      background: var(--surface);
-      border-radius: var(--radius);
-      width: 100%;
-      max-width: 720px;
-      max-height: 90vh;
-      overflow-y: auto;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
-    }
-
-    .modal-header {
-      padding: 16px 20px;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      position: sticky;
-      top: 0;
-      background: var(--surface);
-      z-index: 2;
-    }
-
-    .modal-header h2 {
-      font-size: 1.05rem;
-    }
-
-    .modal-body {
-      padding: 20px;
-    }
-
-    .modal-footer {
-      padding: 14px 20px;
-      border-top: 1px solid var(--border);
-      display: flex;
-      justify-content: flex-end;
-      gap: 10px;
-      background: var(--surface-2);
-    }
-
-    .form-grid {
+    .ttd-wrap {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 14px;
+      grid-template-columns: 1fr 1fr;
+      gap: 36px;
+      margin-top: 28px;
+      font-size: 13px;
     }
 
-    .form-group {
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-    }
+    .ttd-box { text-align: center; }
+    .ttd-gap { height: 62px; }
+    .ttd-name { font-weight: 700; text-decoration: underline; }
 
-    .form-group.full {
-      grid-column: 1 / -1;
-    }
-
-    .form-group label {
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: var(--text);
-    }
-
-    .section-divider {
-      grid-column: 1 / -1;
-      margin-top: 6px;
-      padding-top: 12px;
-      border-top: 1px solid var(--border);
-      font-size: 0.85rem;
-      font-weight: 700;
-      color: var(--primary);
-    }
-
-    @media (max-width: 600px) {
-      .form-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    /* Buku Induk Detail / Print Sheet */
-    .buku-induk-sheet {
-      border: 2px solid #1e293b;
-      padding: 24px;
-      border-radius: 8px;
-      background: #fff;
-    }
-
-    .sheet-kop {
-      text-align: center;
-      border-bottom: 3px double #1e293b;
-      padding-bottom: 12px;
-      margin-bottom: 18px;
-    }
-
-    .sheet-kop h3 {
-      font-size: 1.2rem;
-      text-transform: uppercase;
-    }
-
-    .sheet-kop p {
-      font-size: 0.85rem;
-      color: #475569;
-    }
-
-    .sheet-table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-bottom: 16px;
-    }
-
-    .sheet-table td, .sheet-table th {
-      border: 1px solid #cbd5e1;
-      padding: 8px 10px;
-      font-size: 0.86rem;
-    }
-
-    .sheet-table td.label {
-      width: 34%;
-      background: #f8fafc;
-      font-weight: 600;
-    }
+    /* MODE CETAK SELEKTIF */
+    body.print-cover-only .content-page { display: none !important; }
+    body.print-content-only .cover-page { display: none !important; }
 
     @media print {
-      body * {
-        visibility: hidden;
+      @page {
+        size: A4 portrait;
+        margin: 12mm;
       }
-      #printArea, #printArea * {
-        visibility: visible;
+
+      body {
+        background: #ffffff;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
       }
-      #printArea {
-        position: fixed;
-        inset: 0;
-        padding: 0;
+
+      .toolbar { display: none !important; }
+
+      .workspace {
+        max-width: 100%;
         margin: 0;
-        background: #fff;
+        padding: 0;
       }
-      .no-print {
-        display: none !important;
+
+      .doc-page {
+        width: 100%;
+        min-height: auto;
+        border: none;
+        box-shadow: none;
+        margin: 0;
       }
+
+      .cover-page {
+        padding: 0;
+        height: 266mm;
+        page-break-after: always;
+        break-after: page;
+      }
+
+      .cover-frame { padding: 34px 28px 26px; }
+
+      .content-page { padding: 4px 0 0; }
     }
   </style>
 </head>
 <body>
-  <header>
-    <div class="header-inner">
-      <div class="brand">
-        <div class="brand-badge">BI</div>
-        <div>
-          <h1>Buku Induk Siswa</h1>
-          <p id="schoolSubtitle">Sistem Arsip Induk & Rekap Akademik • Tahun Ajaran 2026/2027</p>
-        </div>
-      </div>
-      <div class="header-actions">
-        <button class="btn-primary" onclick="openFormModal()">+ Tambah Siswa</button>
-        <button class="btn-success" onclick="exportJSON()">Export JSON</button>
-        <label class="btn" style="margin:0;">
-          Import JSON
-          <input type="file" id="importFile" accept=".json" style="display:none" onchange="importJSON(event)" />
-        </label>
-        <button onclick="loadSampleData()">Data Contoh</button>
-      </div>
+  <header class="toolbar">
+    <div class="toolbar-left">
+      <input id="txtCari" type="text" placeholder="Cari nama / NISN / No Induk..." />
+      <select id="selSiswa"><option value="">-- Memuat siswa --</option></select>
+      <button id="btnRefresh" type="button" class="outline">Muat Ulang</button>
+    </div>
+
+    <div class="toolbar-right">
+      <input id="txtKepsek" type="text" placeholder="Nama Kepala Madrasah" style="width: 165px;" />
+      <input id="txtPetugas" type="text" placeholder="Nama Wali Kelas / Petugas" style="width: 165px;" />
+      <span id="statusBadge" class="status-pill">Menghubungkan...</span>
+      <button type="button" class="outline" onclick="cetakMode('cover')">Cetak Cover</button>
+      <button type="button" class="outline" onclick="cetakMode('content')">Cetak Isi</button>
+      <button type="button" class="gold" onclick="cetakMode('all')">Cetak Lengkap</button>
     </div>
   </header>
 
-  <main>
-    <section class="stats">
-      <div class="stat-card">
-        <div class="stat-label">Total Siswa Terdaftar</div>
-        <div class="stat-value" id="statTotal">0</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-label">Laki-laki / Perempuan</div>
-        <div class="stat-value" id="statGender" style="font-size:1.25rem; margin-top:8px;">0 L / 0 P</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-label">Rata-rata Nilai Keseluruhan</div>
-        <div class="stat-value" id="statAvg">0.0</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-label">Jumlah Kelas Aktif</div>
-        <div class="stat-value" id="statClasses">0</div>
+  <main class="workspace">
+    <!-- HALAMAN 1: COVER BUKU INDUK -->
+    <section class="doc-page cover-page">
+      <div class="cover-frame">
+        <div>
+          <div class="cover-top-tag">Dokumen Resmi &amp; Arsip Permanen Pendidikan</div>
+          <div id="cSekolah" class="cover-school">MI DA'WATUL KHOIR KEBONSARI</div>
+          <div id="cAlamat" class="cover-address">Kebonsari</div>
+          <div class="cover-divider"></div>
+        </div>
+
+        <div>
+          <h1 class="cover-main-title">BUKU INDUK SISWA</h1>
+          <p class="cover-subtitle">
+            Catatan Identitas Peserta Didik, Rekapitulasi Capaian Belajar, serta Riwayat Mutasi dan Kelulusan
+          </p>
+
+          <div class="cover-box">
+            <div class="cover-box-header">Identitas Pemegang Buku Induk</div>
+            <table class="cover-meta">
+              <tr>
+                <td class="k">Nama Lengkap</td>
+                <td id="cNama"><strong>-</strong></td>
+              </tr>
+              <tr>
+                <td class="k">No. Induk / NISN</td>
+                <td id="cId">-</td>
+              </tr>
+              <tr>
+                <td class="k">Tingkat / Rombel</td>
+                <td id="cKelas">-</td>
+              </tr>
+              <tr>
+                <td class="k">Tempat, Tanggal Lahir</td>
+                <td id="cTtl">-</td>
+              </tr>
+              <tr>
+                <td class="k">Status Keaktifan</td>
+                <td id="cStatus">-</td>
+              </tr>
+            </table>
+          </div>
+        </div>
+
+        <div class="cover-footer">
+          Dicatat dan dipelihara secara tertib untuk keperluan administrasi, supervisi, dan legalitas pendidikan.
+        </div>
       </div>
     </section>
 
-    <section class="toolbar">
-      <input type="text" id="searchInput" placeholder="Cari nama siswa, NIS, atau NISN..." oninput="renderTable()" />
-      <select id="classFilter" onchange="renderTable()">
-        <option value="">Semua Kelas</option>
-      </select>
-      <select id="sortBy" onchange="renderTable()">
-        <option value="noInduk">Urut: No. Induk</option>
-        <option value="nama">Urut: Nama (A–Z)</option>
-        <option value="rataRata">Urut: Nilai Tertinggi</option>
-      </select>
-    </section>
+    <!-- HALAMAN 2: LEMBAR BUKU INDUK (PROFIL, NILAI, ARSIP) -->
+    <section class="doc-page content-page">
+      <div class="kop-lembar">
+        <div>
+          <h2>LEMBAR BUKU INDUK PESERTA DIDIK</h2>
+          <div id="hSekolah" class="sub">MI Da'watul Khoir Kebonsari</div>
+        </div>
+        <div id="hKode" class="doc-code">NO. INDUK: -</div>
+      </div>
 
-    <section class="table-wrap">
-      <table>
+      <div class="sec-head">I. Identitas &amp; Profil Siswa</div>
+      <table class="profil-table">
+        <tr>
+          <td class="lbl">Nama Lengkap</td>
+          <td class="col-sep">:</td>
+          <td id="pNama"><strong>-</strong></td>
+          <td class="lbl">Status Siswa</td>
+          <td class="col-sep">:</td>
+          <td id="pStatus">-</td>
+        </tr>
+        <tr>
+          <td class="lbl">No. Induk Siswa</td>
+          <td class="col-sep">:</td>
+          <td id="pInduk">-</td>
+          <td class="lbl">NISN</td>
+          <td class="col-sep">:</td>
+          <td id="pNisn">-</td>
+        </tr>
+        <tr>
+          <td class="lbl">Tingkat - Rombel</td>
+          <td class="col-sep">:</td>
+          <td id="pKelas">-</td>
+          <td class="lbl">Jenis Kelamin</td>
+          <td class="col-sep">:</td>
+          <td id="pJk">-</td>
+        </tr>
+        <tr>
+          <td class="lbl">Tempat, Tgl Lahir</td>
+          <td class="col-sep">:</td>
+          <td id="pTtl">-</td>
+          <td class="lbl">Agama</td>
+          <td class="col-sep">:</td>
+          <td id="pAgama">-</td>
+        </tr>
+        <tr>
+          <td class="lbl">Orang Tua / Wali</td>
+          <td class="col-sep">:</td>
+          <td id="pOrtu">-</td>
+          <td class="lbl">Tahun / Tgl Arsip</td>
+          <td class="col-sep">:</td>
+          <td id="pTglArsip">-</td>
+        </tr>
+        <tr>
+          <td class="lbl">Alamat Tempat Tinggal</td>
+          <td class="col-sep">:</td>
+          <td colspan="4" id="pAlamat">-</td>
+        </tr>
+      </table>
+
+      <div class="sec-head">II. Rekapitulasi Nilai Akademik Siswa</div>
+      <table class="tbl-resmi">
         <thead>
           <tr>
-            <th>No. Induk</th>
-            <th>NIS / NISN</th>
-            <th>Nama Lengkap</th>
-            <th>L/P</th>
-            <th>Kelas</th>
-            <th>Wali Murid</th>
-            <th>Rata-rata</th>
-            <th>Aksi</th>
+            <th style="width: 40px;">No</th>
+            <th>Mata Pelajaran</th>
+            <th style="width: 112px;">Tahun Pelajaran</th>
+            <th style="width: 92px;">Semester</th>
+            <th style="width: 80px;">Nilai</th>
+            <th style="width: 150px;">Keterangan</th>
           </tr>
         </thead>
-        <tbody id="studentTableBody"></tbody>
+        <tbody id="bodyNilai">
+          <tr><td colspan="6" class="ta-center">Belum ada data nilai pada sheet nilai.</td></tr>
+        </tbody>
       </table>
-      <div id="emptyState" class="empty-state" style="display:none;">
-        Belum ada data siswa. Klik <strong>+ Tambah Siswa</strong> atau <strong>Data Contoh</strong> untuk memulai.
+
+      <div class="sec-head">III. Arsip Kehadiran, Mutasi &amp; Kelulusan</div>
+      <table class="tbl-resmi">
+        <thead>
+          <tr>
+            <th style="width: 40px;">No</th>
+            <th style="width: 105px;">No. Induk</th>
+            <th style="width: 105px;">NISN</th>
+            <th style="width: 115px;">Kelas / Rombel</th>
+            <th style="width: 95px;">Status</th>
+            <th>Tahun / Tgl Arsip &amp; Catatan</th>
+          </tr>
+        </thead>
+        <tbody id="bodyArsip">
+          <tr><td colspan="6" class="ta-center">Tidak ada riwayat arsip untuk siswa ini.</td></tr>
+        </tbody>
+      </table>
+
+      <div class="ttd-wrap">
+        <div class="ttd-box">
+          <div>Mengetahui,</div>
+          <div>Kepala Madrasah</div>
+          <div class="ttd-gap"></div>
+          <div id="ttdKepsek" class="ttd-name">( ___________________________ )</div>
+        </div>
+        <div class="ttd-box">
+          <div>Kebonsari, <span id="ttdTanggal"></span></div>
+          <div>Wali Kelas / Petugas Buku Induk</div>
+          <div class="ttd-gap"></div>
+          <div id="ttdPetugas" class="ttd-name">( ___________________________ )</div>
+        </div>
       </div>
     </section>
   </main>
 
-  <!-- Modal Form Tambah / Edit Siswa -->
-  <div class="modal-backdrop" id="formModal">
-    <div class="modal">
-      <div class="modal-header">
-        <h2 id="formModalTitle">Tambah Data Buku Induk</h2>
-        <button class="btn-sm" onclick="closeFormModal()">✕</button>
-      </div>
-      <form id="studentForm" onsubmit="saveStudent(event)">
-        <div class="modal-body">
-          <input type="hidden" id="studentId" />
-          <div class="form-grid">
-            <div class="section-divider">1. Identitas Peserta Didik</div>
-            <div class="form-group">
-              <label>No. Induk Buku Induk *</label>
-              <input type="text" id="noInduk" required placeholder="Contoh: 2026-001" />
-            </div>
-            <div class="form-group">
-              <label>Kelas *</label>
-              <input type="text" id="kelas" required placeholder="Contoh: 5A atau VI-B" />
-            </div>
-            <div class="form-group full">
-              <label>Nama Lengkap Siswa *</label>
-              <input type="text" id="nama" required placeholder="Nama sesuai akta kelahiran" />
-            </div>
-            <div class="form-group">
-              <label>NIS</label>
-              <input type="text" id="nis" placeholder="Nomor Induk Sekolah" />
-            </div>
-            <div class="form-group">
-              <label>NISN</label>
-              <input type="text" id="nisn" placeholder="10 digit NISN" />
-            </div>
-            <div class="form-group">
-              <label>Jenis Kelamin *</label>
-              <select id="jk" required>
-                <option value="L">Laki-laki (L)</option>
-                <option value="P">Perempuan (P)</option>
-              </select>
-            </div>
-            <div class="form-group">
-              <label>Tanggal Lahir</label>
-              <input type="date" id="tglLahir" />
-            </div>
-            <div class="form-group">
-              <label>Tempat Lahir</label>
-              <input type="text" id="tempatLahir" placeholder="Kota/Kabupaten" />
-            </div>
-            <div class="form-group">
-              <label>Agama</label>
-              <input type="text" id="agama" value="Islam" />
-            </div>
-            <div class="form-group full">
-              <label>Alamat Lengkap</label>
-              <textarea id="alamat" rows="2" placeholder="Jalan, RT/RW, Desa/Kelurahan, Kecamatan"></textarea>
-            </div>
-
-            <div class="section-divider">2. Data Orang Tua / Wali</div>
-            <div class="form-group">
-              <label>Nama Ayah</label>
-              <input type="text" id="namaAyah" />
-            </div>
-            <div class="form-group">
-              <label>Nama Ibu</label>
-              <input type="text" id="namaIbu" />
-            </div>
-            <div class="form-group">
-              <label>Pekerjaan Orang Tua</label>
-              <input type="text" id="pekerjaanOrtu" />
-            </div>
-            <div class="form-group">
-              <label>No. HP / WhatsApp</label>
-              <input type="text" id="noHp" placeholder="08xxxxxxxxxx" />
-            </div>
-
-            <div class="section-divider">3. Rekap Nilai Rata-rata (0–100)</div>
-            <div class="form-group">
-              <label>Semester 1</label>
-              <input type="number" id="nilaiS1" min="0" max="100" step="0.01" placeholder="0 - 100" />
-            </div>
-            <div class="form-group">
-              <label>Semester 2</label>
-              <input type="number" id="nilaiS2" min="0" max="100" step="0.01" placeholder="0 - 100" />
-            </div>
-            <div class="form-group full">
-              <label>Catatan / Keterangan</label>
-              <input type="text" id="catatan" placeholder="Contoh: Siswa pindahan / Beasiswa / Catatan khusus" />
-            </div>
-          </div>
-        </div>
-        <div class="modal-footer">
-          <button type="button" onclick="closeFormModal()">Batal</button>
-          <button type="submit" class="btn-primary">Simpan Data</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- Modal Detail & Cetak Buku Induk -->
-  <div class="modal-backdrop" id="detailModal">
-    <div class="modal" style="max-width:800px;">
-      <div class="modal-header no-print">
-        <h2>Lembar Buku Induk Siswa</h2>
-        <div style="display:flex; gap:8px;">
-          <button class="btn-primary btn-sm" onclick="window.print()">🖨️ Cetak / PDF</button>
-          <button class="btn-sm" onclick="closeDetailModal()">✕</button>
-        </div>
-      </div>
-      <div class="modal-body" id="printArea">
-        <div class="buku-induk-sheet" id="detailContent"></div>
-      </div>
-    </div>
-  </div>
-
   <script>
-    const STORAGE_KEY = "buku_induk_siswa_v1";
-    let students = [];
+    const ENDPOINT_URL = "https://script.google.com/macros/s/AKfycbwz_Zo0zr3RsrS1Hwww8ebyp7Gil5Q18MiEvzFEa3EGCdfy7T1t0stITjkOgIUFluqH/exec";
 
-    function loadStudents() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        students = raw ? JSON.parse(raw) : [];
-      } catch {
-        students = [];
+    let records = [];
+
+    function pick(obj, keys, fallback = "-") {
+      if (!obj || typeof obj !== "object") return fallback;
+      for (const key of keys) {
+        if (obj[key] !== undefined && obj[key] !== null && String(obj[key]).trim() !== "") {
+          return String(obj[key]).trim();
+        }
+      }
+      return fallback;
+    }
+
+    function norm(val) {
+      return String(val || "").replace(/\s+/g, "").toLowerCase();
+    }
+
+    function fmtDate(val) {
+      if (!val) return "-";
+      const s = String(val).trim();
+      const m = s.match(/^(\d{4})-(\d{2})-(\d{2})/);
+      if (!m) return s;
+      const bulan = [
+        "Januari", "Februari", "Maret", "April", "Mei", "Juni",
+        "Juli", "Agustus", "September", "Oktober", "November", "Desember"
+      ];
+      return `${parseInt(m[3], 10)} ${bulan[parseInt(m[2], 10) - 1] || m[2]} ${m[1]}`;
+    }
+
+    function cetakMode(mode) {
+      document.body.classList.remove("print-cover-only", "print-content-only");
+      if (mode === "cover") document.body.classList.add("print-cover-only");
+      if (mode === "content") document.body.classList.add("print-content-only");
+      window.print();
+      setTimeout(() => {
+        document.body.classList.remove("print-cover-only", "print-content-only");
+      }, 400);
+    }
+
+    function renderStudent(rec) {
+      const p = rec.profil || {};
+      const nama = pick(p, ["Nama Lengkap", "nama", "nama_lengkap"]);
+      const induk = pick(p, ["No Induk Siswa", "No Induk", "noInduk"]);
+      const nisn = pick(p, ["NISN", "nisn"]);
+      const kelas = pick(p, ["Tingkat - Rombel", "Kelas", "kelas"]);
+      const status = pick(p, ["Status", "status"], "Aktif");
+      const tmpLahir = pick(p, ["Tempat Lahir", "tempat_lahir"], "");
+      const tglLahir = fmtDate(pick(p, ["Tanggal Lahir", "Tgl Lahir", "tanggal_lahir"], ""));
+      const ttl = [tmpLahir, tglLahir].filter(x => x && x !== "-").join(", ") || "-";
+      const jk = pick(p, ["Jenis Kelamin", "L/P", "jenis_kelamin"]);
+      const agama = pick(p, ["Agama", "agama"], "Islam");
+      const ayah = pick(p, ["Nama Ayah", "Ayah", "nama_ayah"], "");
+      const ibu = pick(p, ["Nama Ibu", "Ibu", "nama_ibu"], "");
+      const ortu = [ayah, ibu].filter(Boolean).join(" / ") || pick(p, ["Orang Tua", "Wali"], "-");
+      const alamat = pick(p, ["Alamat", "alamat"]);
+      const tglArsip = fmtDate(pick(p, ["Tahun / Tgl Arsip", "Tanggal Arsip"], ""));
+
+      // Cover
+      document.getElementById("cNama").innerHTML = `<strong>${nama}</strong>`;
+      document.getElementById("cId").textContent = `${induk} / ${nisn}`;
+      document.getElementById("cKelas").textContent = kelas;
+      document.getElementById("cTtl").textContent = ttl;
+      document.getElementById("cStatus").textContent = status;
+
+      // Header lembar & profil
+      document.getElementById("hKode").textContent = `NO. INDUK: ${induk}`;
+      document.getElementById("pNama").innerHTML = `<strong>${nama}</strong>`;
+      document.getElementById("pStatus").textContent = status;
+      document.getElementById("pInduk").textContent = induk;
+      document.getElementById("pNisn").textContent = nisn;
+      document.getElementById("pKelas").textContent = kelas;
+      document.getElementById("pJk").textContent = jk;
+      document.getElementById("pTtl").textContent = ttl;
+      document.getElementById("pAgama").textContent = agama;
+      document.getElementById("pOrtu").textContent = ortu;
+      document.getElementById("pTglArsip").textContent = tglArsip;
+      document.getElementById("pAlamat").textContent = alamat;
+
+      // Nilai
+      const nilaiArr = rec.nilai || [];
+      const bodyNilai = document.getElementById("bodyNilai");
+      if (!nilaiArr.length) {
+        bodyNilai.innerHTML = `<tr><td colspan="6" class="ta-center">Belum ada data nilai untuk siswa ini.</td></tr>`;
+      } else {
+        bodyNilai.innerHTML = nilaiArr.map((n, i) => `
+          <tr>
+            <td class="ta-center">${i + 1}</td>
+            <td>${pick(n, ["Mapel", "Mata Pelajaran", "mapel"])}</td>
+            <td class="ta-center">${pick(n, ["Tahun_Pelajaran", "Tahun Ajaran", "tahunPelajaran"])}</td>
+            <td class="ta-center">${pick(n, ["Semester", "semester"])}</td>
+            <td class="ta-center"><strong>${pick(n, ["Nilai_Akhir", "Nilai", "nilai"])}</strong></td>
+            <td>${pick(n, ["Keterangan", "keterangan"])}</td>
+          </tr>
+        `).join("");
+      }
+
+      // Arsip
+      const arsipArr = rec.arsip || [];
+      const bodyArsip = document.getElementById("bodyArsip");
+      if (!arsipArr.length) {
+        bodyArsip.innerHTML = `<tr><td colspan="6" class="ta-center">Tidak ada riwayat arsip untuk siswa ini.</td></tr>`;
+      } else {
+        bodyArsip.innerHTML = arsipArr.map((a, i) => `
+          <tr>
+            <td class="ta-center">${i + 1}</td>
+            <td class="ta-center">${pick(a, ["No Induk Siswa", "No Induk"])}</td>
+            <td class="ta-center">${pick(a, ["NISN", "nisn"])}</td>
+            <td class="ta-center">${pick(a, ["Tingkat - Rombel", "Kelas"])}</td>
+            <td class="ta-center">${pick(a, ["Status", "status"])}</td>
+            <td>${fmtDate(pick(a, ["Tahun / Tgl Arsip", "Keterangan", "Status"], "-"))}</td>
+          </tr>
+        `).join("");
       }
     }
 
-    function saveToStorage() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(students));
-    }
-
-    function calcAvg(s) {
-      const vals = [s.nilaiS1, s.nilaiS2]
-        .map(v => parseFloat(v))
-        .filter(v => !isNaN(v));
-      if (!vals.length) return null;
-      return +(vals.reduce((a, b) => a + b, 0) / vals.length).toFixed(2);
-    }
-
-    function updateStats() {
-      document.getElementById("statTotal").textContent = students.length;
-
-      const lCount = students.filter(s => s.jk === "L").length;
-      const pCount = students.filter(s => s.jk === "P").length;
-      document.getElementById("statGender").textContent = `${lCount} L / ${pCount} P`;
-
-      const avgs = students.map(calcAvg).filter(v => v !== null);
-      const overallAvg = avgs.length
-        ? (avgs.reduce((a, b) => a + b, 0) / avgs.length).toFixed(1)
-        : "0.0";
-      document.getElementById("statAvg").textContent = overallAvg;
-
-      const classes = new Set(students.map(s => (s.kelas || "").trim()).filter(Boolean));
-      document.getElementById("statClasses").textContent = classes.size;
-    }
-
-    function updateClassFilter() {
-      const select = document.getElementById("classFilter");
-      const current = select.value;
-      const classes = [...new Set(students.map(s => (s.kelas || "").trim()).filter(Boolean))].sort();
-      select.innerHTML = `<option value="">Semua Kelas</option>` +
-        classes.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join("");
-      if (classes.includes(current)) {
-        select.value = current;
-      }
-    }
-
-    function escapeHtml(str) {
-      return String(str || "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
-
-    function renderTable() {
-      updateStats();
-      updateClassFilter();
-
-      const q = document.getElementById("searchInput").value.trim().toLowerCase();
-      const cls = document.getElementById("classFilter").value;
-      const sortBy = document.getElementById("sortBy").value;
-
-      let filtered = students.filter(s => {
-        const matchText =
-          !q ||
-          (s.nama || "").toLowerCase().includes(q) ||
-          (s.nis || "").toLowerCase().includes(q) ||
-          (s.nisn || "").toLowerCase().includes(q) ||
-          (s.noInduk || "").toLowerCase().includes(q);
-        const matchClass = !cls || (s.kelas || "").trim() === cls;
-        return matchText && matchClass;
-      });
-
-      filtered.sort((a, b) => {
-        if (sortBy === "nama") return (a.nama || "").localeCompare(b.nama || "", "id");
-        if (sortBy === "rataRata") return (calcAvg(b) ?? -1) - (calcAvg(a) ?? -1);
-        return (a.noInduk || "").localeCompare(b.noInduk || "", "id", { numeric: true });
-      });
-
-      const tbody = document.getElementById("studentTableBody");
-      const empty = document.getElementById("emptyState");
-
-      if (!filtered.length) {
-        tbody.innerHTML = "";
-        empty.style.display = "block";
+    function populateSelect(list) {
+      const sel = document.getElementById("selSiswa");
+      sel.innerHTML = "";
+      if (!list.length) {
+        sel.innerHTML = `<option value="">-- Tidak ada data --</option>`;
         return;
       }
-
-      empty.style.display = "none";
-      tbody.innerHTML = filtered.map(s => {
-        const avg = calcAvg(s);
-        const wali = s.namaAyah || s.namaIbu || "-";
-        return `
-          <tr>
-            <td><strong>${escapeHtml(s.noInduk)}</strong></td>
-            <td>${escapeHtml(s.nis || "-")} / ${escapeHtml(s.nisn || "-")}</td>
-            <td><strong>${escapeHtml(s.nama)}</strong></td>
-            <td>${escapeHtml(s.jk)}</td>
-            <td><span class="pill">${escapeHtml(s.kelas)}</span></td>
-            <td>${escapeHtml(wali)}</td>
-            <td><strong>${avg !== null ? avg.toFixed(2) : "-"}</strong></td>
-            <td>
-              <div style="display:flex; gap:6px; flex-wrap:wrap;">
-                <button class="btn-sm" onclick="openDetailModal('${s.id}')">Buku Induk</button>
-                <button class="btn-sm" onclick="openFormModal('${s.id}')">Edit</button>
-                <button class="btn-sm btn-danger" onclick="deleteStudent('${s.id}')">Hapus</button>
-              </div>
-            </td>
-          </tr>
-        `;
-      }).join("");
+      list.forEach((rec, idx) => {
+        const nama = pick(rec.profil, ["Nama Lengkap", "nama"], `Siswa ${idx + 1}`);
+        const nisn = pick(rec.profil, ["NISN", "nisn"], "");
+        const opt = document.createElement("option");
+        opt.value = idx;
+        opt.textContent = `${nama}${nisn && nisn !== "-" ? ` (${nisn})` : ""}`;
+        sel.appendChild(opt);
+      });
+      sel.value = 0;
+      renderStudent(list[0]);
     }
 
-    function openFormModal(id = null) {
-      document.getElementById("studentForm").reset();
-      document.getElementById("studentId").value = "";
-      document.getElementById("agama").value = "Islam";
-
-      if (id) {
-        const s = students.find(item => item.id === id);
-        if (!s) return;
-        document.getElementById("formModalTitle").textContent = "Edit Data Buku Induk";
-        document.getElementById("studentId").value = s.id;
-        document.getElementById("noInduk").value = s.noInduk || "";
-        document.getElementById("kelas").value = s.kelas || "";
-        document.getElementById("nama").value = s.nama || "";
-        document.getElementById("nis").value = s.nis || "";
-        document.getElementById("nisn").value = s.nisn || "";
-        document.getElementById("jk").value = s.jk || "L";
-        document.getElementById("tglLahir").value = s.tglLahir || "";
-        document.getElementById("tempatLahir").value = s.tempatLahir || "";
-        document.getElementById("agama").value = s.agama || "Islam";
-        document.getElementById("alamat").value = s.alamat || "";
-        document.getElementById("namaAyah").value = s.namaAyah || "";
-        document.getElementById("namaIbu").value = s.namaIbu || "";
-        document.getElementById("pekerjaanOrtu").value = s.pekerjaanOrtu || "";
-        document.getElementById("noHp").value = s.noHp || "";
-        document.getElementById("nilaiS1").value = s.nilaiS1 ?? "";
-        document.getElementById("nilaiS2").value = s.nilaiS2 ?? "";
-        document.getElementById("catatan").value = s.catatan || "";
-      } else {
-        document.getElementById("formModalTitle").textContent = "Tambah Data Buku Induk";
-      }
-
-      document.getElementById("formModal").classList.add("open");
+    function syncSignatories() {
+      const kepsek = document.getElementById("txtKepsek").value.trim();
+      const petugas = document.getElementById("txtPetugas").value.trim();
+      document.getElementById("ttdKepsek").textContent = kepsek || "( ___________________________ )";
+      document.getElementById("ttdPetugas").textContent = petugas || "( ___________________________ )";
     }
 
-    function closeFormModal() {
-      document.getElementById("formModal").classList.remove("open");
-    }
+    async function loadData() {
+      const badge = document.getElementById("statusBadge");
+      badge.textContent = "Memuat data...";
+      try {
+        const res = await fetch(`${ENDPOINT_URL}?action=getBukuInduk`, { cache: "no-store" });
+        const json = await res.json();
+        if (!json || !json.ok) throw new Error((json && json.message) || "Respon tidak valid");
 
-    function saveStudent(e) {
-      e.preventDefault();
-      const id = document.getElementById("studentId").value || String(Date.now());
-      const data = {
-        id,
-        noInduk: document.getElementById("noInduk").value.trim(),
-        kelas: document.getElementById("kelas").value.trim(),
-        nama: document.getElementById("nama").value.trim(),
-        nis: document.getElementById("nis").value.trim(),
-        nisn: document.getElementById("nisn").value.trim(),
-        jk: document.getElementById("jk").value,
-        tglLahir: document.getElementById("tglLahir").value,
-        tempatLahir: document.getElementById("tempatLahir").value.trim(),
-        agama: document.getElementById("agama").value.trim(),
-        alamat: document.getElementById("alamat").value.trim(),
-        namaAyah: document.getElementById("namaAyah").value.trim(),
-        namaIbu: document.getElementById("namaIbu").value.trim(),
-        pekerjaanOrtu: document.getElementById("pekerjaanOrtu").value.trim(),
-        noHp: document.getElementById("noHp").value.trim(),
-        nilaiS1: document.getElementById("nilaiS1").value,
-        nilaiS2: document.getElementById("nilaiS2").value,
-        catatan: document.getElementById("catatan").value.trim()
-      };
-
-      const idx = students.findIndex(item => item.id === id);
-      if (idx >= 0) {
-        students[idx] = data;
-      } else {
-        students.push(data);
-      }
-
-      saveToStorage();
-      renderTable();
-      closeFormModal();
-    }
-
-    function deleteStudent(id) {
-      const s = students.find(item => item.id === id);
-      if (!s) return;
-      if (confirm(`Hapus data buku induk milik "${s.nama}"?`)) {
-        students = students.filter(item => item.id !== id);
-        saveToStorage();
-        renderTable();
-      }
-    }
-
-    function openDetailModal(id) {
-      const s = students.find(item => item.id === id);
-      if (!s) return;
-      const avg = calcAvg(s);
-      const ttl = [s.tempatLahir, s.tglLahir].filter(Boolean).join(", ") || "-";
-
-      document.getElementById("detailContent").innerHTML = `
-        <div class="sheet-kop">
-          <h3>Buku Induk Peserta Didik</h3>
-          <p>Nomor Induk: <strong>${escapeHtml(s.noInduk)}</strong> &bull; Kelas: <strong>${escapeHtml(s.kelas)}</strong></p>
-        </div>
-
-        <table class="sheet-table">
-          <tr><td class="label">Nama Lengkap</td><td><strong>${escapeHtml(s.nama)}</strong></td></tr>
-          <tr><td class="label">NIS / NISN</td><td>${escapeHtml(s.nis || "-")} / ${escapeHtml(s.nisn || "-")}</td></tr>
-          <tr><td class="label">Jenis Kelamin</td><td>${s.jk === "L" ? "Laki-laki" : "Perempuan"}</td></tr>
-          <tr><td class="label">Tempat, Tanggal Lahir</td><td>${escapeHtml(ttl)}</td></tr>
-          <tr><td class="label">Agama</td><td>${escapeHtml(s.agama || "-")}</td></tr>
-          <tr><td class="label">Alamat</td><td>${escapeHtml(s.alamat || "-")}</td></tr>
-          <tr><td class="label">Nama Ayah / Ibu</td><td>${escapeHtml(s.namaAyah || "-")} / ${escapeHtml(s.namaIbu || "-")}</td></tr>
-          <tr><td class="label">Pekerjaan Orang Tua</td><td>${escapeHtml(s.pekerjaanOrtu || "-")}</td></tr>
-          <tr><td class="label">No. Kontak</td><td>${escapeHtml(s.noHp || "-")}</td></tr>
-        </table>
-
-        <table class="sheet-table">
-          <thead>
-            <tr>
-              <th>Nilai Semester 1</th>
-              <th>Nilai Semester 2</th>
-              <th>Rata-rata</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>${s.nilaiS1 !== "" && s.nilaiS1 !== undefined ? escapeHtml(s.nilaiS1) : "-"}</td>
-              <td>${s.nilaiS2 !== "" && s.nilaiS2 !== undefined ? escapeHtml(s.nilaiS2) : "-"}</td>
-              <td><strong>${avg !== null ? avg.toFixed(2) : "-"}</strong></td>
-            </tr>
-          </tbody>
-        </table>
-
-        <p style="font-size:0.86rem;"><strong>Catatan:</strong> ${escapeHtml(s.catatan || "-")}</p>
-      `;
-
-      document.getElementById("detailModal").classList.add("open");
-    }
-
-    function closeDetailModal() {
-      document.getElementById("detailModal").classList.remove("open");
-    }
-
-    function exportJSON() {
-      const blob = new Blob([JSON.stringify(students, null, 2)], { type: "application/json" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = `buku-induk-siswa-${new Date().toISOString().slice(0, 10)}.json`;
-      a.click();
-      URL.revokeObjectURL(url);
-    }
-
-    function importJSON(event) {
-      const file = event.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        try {
-          const parsed = JSON.parse(reader.result);
-          if (!Array.isArray(parsed)) throw new Error("Format harus berupa array");
-          students = parsed;
-          saveToStorage();
-          renderTable();
-          alert("Data berhasil diimpor.");
-        } catch {
-          alert("File JSON tidak valid.");
+        if (json.lembaga) {
+          const namaLembaga = json.lembaga.nama || "MI DA'WATUL KHOIR KEBONSARI";
+          const alamatLembaga = [json.lembaga.alamat, json.lembaga.kecamatan, json.lembaga.kabupaten]
+            .filter(Boolean).join(", ");
+          document.getElementById("cSekolah").textContent = namaLembaga;
+          document.getElementById("cAlamat").textContent = alamatLembaga || "Kebonsari";
+          document.getElementById("hSekolah").textContent = `${namaLembaga}${alamatLembaga ? " — " + alamatLembaga : ""}`;
+          if (json.lembaga.kepala && !document.getElementById("txtKepsek").value.trim()) {
+            document.getElementById("txtKepsek").value = json.lembaga.kepala;
+            syncSignatories();
+          }
         }
-        event.target.value = "";
-      };
-      reader.readAsText(file);
+
+        const aktif = Array.isArray(json.siswaAktif) ? json.siswaAktif : [];
+        const arsip = Array.isArray(json.arsipSiswa) ? json.arsipSiswa : [];
+        const nilai = Array.isArray(json.nilaiSiswa) ? json.nilaiSiswa : [];
+
+        const combined = [...aktif];
+        const seen = new Set(
+          aktif.map(r => norm(r.NISN || r.nisn) || norm(r["No Induk Siswa"] || r["No Induk"]))
+        );
+
+        arsip.forEach(item => {
+          const key = norm(item.NISN || item.nisn) || norm(item["No Induk Siswa"] || item["No Induk"]);
+          if (!key || !seen.has(key)) {
+            combined.push(item);
+            if (key) seen.add(key);
+          }
+        });
+
+        records = combined.map(prof => {
+          const kNisn = norm(prof.NISN || prof.nisn);
+          const kInduk = norm(prof["No Induk Siswa"] || prof["No Induk"]);
+          const sameStudent = (row) => {
+            const rNisn = norm(row.NISN || row.nisn);
+            const rInduk = norm(row["No Induk Siswa"] || row["No Induk"] || row.noInduk);
+            return (kNisn && rNisn === kNisn) || (kInduk && rInduk === kInduk);
+          };
+          return {
+            profil: prof,
+            nilai: nilai.filter(sameStudent),
+            arsip: arsip.filter(sameStudent)
+          };
+        });
+
+        populateSelect(records);
+        badge.textContent = `Terhubung (${records.length} siswa)`;
+      } catch (err) {
+        badge.textContent = `Gagal: ${err.message}`;
+      }
     }
 
-    function loadSampleData() {
-      if (students.length && !confirm("Timpa data saat ini dengan data contoh?")) return;
-      students = [
-        {
-          id: "1",
-          noInduk: "2026-001",
-          kelas: "5A",
-          nama: "Ahmad Fauzan Pratama",
-          nis: "10234",
-          nisn: "0154829101",
-          jk: "L",
-          tglLahir: "2015-05-14",
-          tempatLahir: "Malang",
-          agama: "Islam",
-          alamat: "Jl. Melati No. 12, Kebonsari",
-          namaAyah: "Budi Pratama",
-          namaIbu: "Siti Aminah",
-          pekerjaanOrtu: "Wiraswasta",
-          noHp: "081234567890",
-          nilaiS1: "88.5",
-          nilaiS2: "90.0",
-          catatan: "Aktif di kegiatan ekstrakurikuler"
-        },
-        {
-          id: "2",
-          noInduk: "2026-002",
-          kelas: "5A",
-          nama: "Aisyah Rahmawati",
-          nis: "10235",
-          nisn: "0154829102",
-          jk: "P",
-          tglLahir: "2015-08-21",
-          tempatLahir: "Blitar",
-          agama: "Islam",
-          alamat: "Jl. Kenanga No. 7, Kebonsari",
-          namaAyah: "Hendra Wijaya",
-          namaIbu: "Nurul Hidayah",
-          pekerjaanOrtu: "Guru",
-          noHp: "085678901234",
-          nilaiS1: "92.0",
-          nilaiS2: "93.5",
-          catatan: "-"
-        }
-      ];
-      saveToStorage();
-      renderTable();
-    }
+    document.getElementById("selSiswa").addEventListener("change", (e) => {
+      const idx = parseInt(e.target.value, 10);
+      if (!isNaN(idx) && records[idx]) renderStudent(records[idx]);
+    });
 
-    loadStudents();
-    renderTable();
+    document.getElementById("txtCari").addEventListener("input", (e) => {
+      const q = e.target.value.trim().toLowerCase();
+      if (!q) {
+        populateSelect(records);
+        return;
+      }
+      const filtered = records.filter(rec => {
+        const p = rec.profil || {};
+        const nama = pick(p, ["Nama Lengkap", "nama"], "").toLowerCase();
+        const nisn = pick(p, ["NISN", "nisn"], "").toLowerCase();
+        const induk = pick(p, ["No Induk Siswa", "No Induk"], "").toLowerCase();
+        return nama.includes(q) || nisn.includes(q) || induk.includes(q);
+      });
+      populateSelect(filtered);
+    });
+
+    document.getElementById("txtKepsek").addEventListener("input", syncSignatories);
+    document.getElementById("txtPetugas").addEventListener("input", syncSignatories);
+    document.getElementById("btnRefresh").addEventListener("click", loadData);
+    document.getElementById("ttdTanggal").textContent = fmtDate(new Date().toISOString().slice(0, 10));
+
+    loadData();
   </script>
 </body>
 </html>
